@@ -11,7 +11,7 @@ body[data-theme="ocean-blue"]{--background:#102235;--green:#38BDF8;--gold:#67E8F
 body[data-theme="rose-pink"]{--background:#301B27;--green:#F472B6;--gold:#FDA4AF;--card:#452638;--muted:#D7B8C7;--border:#674052;--input-border:#80536A;--menu-background:#452638;--toast-background:#452638;--toast-text:#FFE1ED;--danger:#FB7185;--danger-text:#FDA4AF;--button-text:#301B27}
 body[data-theme="black-gold"]{--background:#111;--green:#D6B978;--gold:#F0D99A;--card:#222;--muted:#B8B8B8;--border:#45403A;--input-border:#625A4A;--menu-background:#222;--toast-background:#242018;--toast-text:#F3E8CB;--danger:#E57373;--danger-text:#EF9A9A;--button-text:#111}
 body[data-theme="black-blue"]{--background:#101820;--green:#38BDF8;--gold:#7DD3FC;--card:#1B2838;--muted:#B0C0D0;--border:#34495E;--input-border:#456078;--menu-background:#1B2838;--toast-background:#172A3A;--toast-text:#D9F2FF;--danger:#F87171;--danger-text:#FCA5A5;--button-text:#101820}
-*{box-sizing:border-box;margin:0;padding:0}html,body{background:var(--background)}body{color:var(--white);font-family:Arial,sans-serif;min-height:100vh;transition:background .25s,color .25s}.container{width:100%;max-width:1100px;margin:auto;padding:22px 17px 50px}header{border-bottom:1px solid var(--border);padding-bottom:18px;margin-bottom:24px}.header-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{color:var(--gold);font-size:25px;font-weight:900;letter-spacing:1.1px;animation:glow 3s infinite}.subtitle{color:var(--muted);font-size:13px;margin-top:6px}.header-actions{display:flex;align-items:center;gap:10px}.theme-dots{display:flex;gap:5px;align-items:center}.theme-dot{width:15px;height:15px;border-radius:50%;border:1px solid #ffffff70;padding:0;cursor:pointer}.theme-dot.active{outline:2px solid var(--gold);outline-offset:2px}#menuToggle{background:transparent;border:1px solid var(--gold);border-radius:8px;padding:8px;cursor:pointer}#menuToggle span{display:block;width:21px;height:2px;margin:5px;background:var(--gold)}.welcome{font-size:18px;margin-bottom:22px}.welcome span{color:var(--green)}.section-title{font-size:17px;color:var(--gold);margin:0 0 14px}.page{display:none}.page.active{display:block;animation:fade .3s}.summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-bottom:22px}.summary-card,.content-card,.form-card,.record-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:13px}.summary-label{font-size:12px;color:var(--muted);margin-bottom:10px}.summary-value{font-size:23px;font-weight:800;color:var(--green);overflow-wrap:anywhere}.summary-value.expense{color:var(--danger)}.month-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:18px 0 25px}.month-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px}.month-card label,.form-group label{display:block;color:var(--muted);font-size:13px;margin-bottom:8px}.month-card input,.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px;border:1px solid var(--input-border);border-radius:8px;background:var(--background);color:var(--white);font:14px Arial,sans-serif;outline:none}.month-result{font-size:19px;color:var(--green);font-weight:bold;margin-top:11px}.form-group{margin-bottom:16px}.form-group textarea{min-height:85px;resize:vertical}.save-button,.cancel-button{width:100%;padding:13px;border:0;border-radius:8px;font-weight:bold;cursor:pointer}.save-button{background:var(--green);color:var(--button-text)}.cancel-button{margin-top:9px;background:transparent;border:1px solid var(--input-border);color:var(--muted)}.record-actions,.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.edit-button,.delete-button,.filter-button{flex:1;min-width:75px;padding:9px 12px;border-radius:7px;background:transparent;cursor:pointer;font-size:13px}.edit-button,.filter-button{border:1px solid var(--green);color:var(--green)}.delete-button{border:1px solid var(--danger);color:var(--danger-text)}.filter-button.active{background:var(--green);color:var(--button-text)}.record-card{padding:15px}.record-type{color:var(--green);font-size:12px;margin-bottom:7px}.record-amount{font-size:19px;font-weight:bold;margin-bottom:7px}.record-date{font-size:12px;color:var(--gold);margin-bottom:7px}.record-notes,.muted{font-size:13px;color:var(--muted);white-space:pre-wrap;line-height:1.5}.empty{font-size:13px;color:var(--muted)}.side-menu{position:fixed;top:47%;left:0;width:245px;padding:12px;background:var(--menu-background);border:1px solid var(--border);border-radius:0 12px 12px 0;backdrop-filter:blur(15px);z-index:1000;opacity:0;visibility:hidden;pointer-events:none;transform:translate(-18px,-50%);transition:.3s}.menu-open .side-menu{opacity:1;visibility:visible;pointer-events:auto;transform:translate(0,-50%)}.menu-item{display:block;width:100%;padding:12px;margin-bottom:5px;border:0;border-bottom:1px solid var(--border);background:transparent;color:var(--muted);text-align:left;font-size:15px;cursor:pointer}.menu-item.active,.menu-item:hover{color:var(--gold);background:var(--background)}.menu-divider{border:0;border-top:1px solid var(--border);margin:12px 0}.menu-logout{color:var(--danger);border:0}.loading-screen{position:fixed;inset:0;background:var(--background);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999}.loading-brand{color:var(--gold);font-size:22px;font-weight:bold;letter-spacing:2px;margin-bottom:25px}.spinner{width:38px;height:38px;border:3px solid var(--border);border-top:3px solid var(--green);border-right:3px solid var(--gold);border-radius:50%;animation:spin 1s linear infinite}.loading-text{color:var(--muted);font-size:13px;margin-top:20px}.toast{position:fixed;top:20px;left:50%;transform:translate(-50%,-20px);width:calc(100% - 36px);max-width:380px;padding:15px;background:var(--toast-background);border:1px solid var(--green);border-radius:12px;z-index:10000;opacity:0;visibility:hidden;transition:.3s}.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}.toast strong{color:var(--gold);display:block;margin-bottom:5px}.toast span{color:var(--toast-text);font-size:13px}.theme-status{font-size:12px;color:var(--muted);margin-top:12px}.theme-swatches{display:flex;gap:10px;flex-wrap:wrap}.theme-swatch{width:29px;height:29px;border-radius:50%;border:1px solid #ffffff66;cursor:pointer}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 14px}
+*{box-sizing:border-box;margin:0;padding:0}html,body{background:var(--background)}body{color:var(--white);font-family:Arial,sans-serif;min-height:100vh;transition:background .25s,color .25s}.container{width:100%;max-width:1100px;margin:auto;padding:22px 17px 50px}header{border-bottom:1px solid var(--border);padding-bottom:18px;margin-bottom:24px}.header-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{color:var(--gold);font-size:25px;font-weight:900;letter-spacing:1.1px;animation:glow 3s infinite}.subtitle{color:var(--muted);font-size:13px;margin-top:6px}.header-actions{display:flex;align-items:center;gap:10px}.theme-dots{display:flex;gap:5px;align-items:center}.theme-dot{width:15px;height:15px;border-radius:50%;border:1px solid #ffffff70;padding:0;cursor:pointer}.theme-dot.active{outline:2px solid var(--gold);outline-offset:2px}#menuToggle{background:transparent;border:1px solid var(--gold);border-radius:8px;padding:8px;cursor:pointer}#menuToggle span{display:block;width:21px;height:2px;margin:5px;background:var(--gold)}.welcome{font-size:18px;margin-bottom:22px}.welcome span{color:var(--green)}.section-title{font-size:17px;color:var(--gold);margin:0 0 14px}.page{display:none}.page.active{display:block;animation:fade .3s}.summary-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-bottom:22px}.summary-card,.content-card,.form-card,.record-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:13px}.summary-label{font-size:12px;color:var(--muted);margin-bottom:10px}.summary-value{font-size:23px;font-weight:800;color:var(--green);overflow-wrap:anywhere}.summary-value.expense{color:var(--danger)}.month-grid{display:grid;grid-template-columns:1fr;gap:12px;margin:18px 0 25px}.month-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px}.month-card label,.form-group label{display:block;color:var(--muted);font-size:13px;margin-bottom:8px}.month-card input,.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px;border:1px solid var(--input-border);border-radius:8px;background:var(--background);color:var(--white);font:14px Arial,sans-serif;outline:none}.month-result{font-size:19px;color:var(--green);font-weight:bold;margin-top:11px}.form-group{margin-bottom:16px}.form-group textarea{min-height:85px;resize:vertical}.save-button,.cancel-button{width:100%;padding:13px;border:0;border-radius:8px;font-weight:bold;cursor:pointer}.save-button{background:var(--green);color:var(--button-text)}.cancel-button{margin-top:9px;background:transparent;border:1px solid var(--input-border);color:var(--muted)}.record-actions,.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.edit-button,.delete-button,.filter-button{flex:1;min-width:75px;padding:9px 12px;border-radius:7px;background:transparent;cursor:pointer;font-size:13px}.edit-button,.filter-button{border:1px solid var(--green);color:var(--green)}.delete-button{border:1px solid var(--danger);color:var(--danger-text)}.filter-button.active{background:var(--green);color:var(--button-text)}.record-card{padding:15px}.record-type{color:var(--green);font-size:12px;margin-bottom:7px}.record-amount{font-size:19px;font-weight:bold;margin-bottom:7px}.record-date{font-size:12px;color:var(--gold);margin-bottom:7px}.record-notes,.muted{font-size:13px;color:var(--muted);white-space:pre-wrap;line-height:1.5}.empty{font-size:13px;color:var(--muted)}.side-menu{position:fixed;top:47%;left:0;width:245px;padding:12px;background:var(--menu-background);border:1px solid var(--border);border-radius:0 12px 12px 0;backdrop-filter:blur(15px);z-index:1000;opacity:0;visibility:hidden;pointer-events:none;transform:translate(-18px,-50%);transition:.3s}.menu-open .side-menu{opacity:1;visibility:visible;pointer-events:auto;transform:translate(0,-50%)}.menu-item{display:block;width:100%;padding:12px;margin-bottom:5px;border:0;border-bottom:1px solid var(--border);background:transparent;color:var(--muted);text-align:left;font-size:15px;cursor:pointer}.menu-item.active,.menu-item:hover{color:var(--gold);background:var(--background)}.menu-item:disabled{opacity:.38;cursor:not-allowed;background:transparent;color:var(--muted)}.menu-divider{border:0;border-top:1px solid var(--border);margin:12px 0}.menu-logout{color:var(--danger);border:0}.loading-screen{position:fixed;inset:0;background:var(--background);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9999}.loading-brand{color:var(--gold);font-size:22px;font-weight:bold;letter-spacing:2px;margin-bottom:25px}.spinner{width:38px;height:38px;border:3px solid var(--border);border-top:3px solid var(--green);border-right:3px solid var(--gold);border-radius:50%;animation:spin 1s linear infinite}.loading-text{color:var(--muted);font-size:13px;margin-top:20px}.toast{position:fixed;top:20px;left:50%;transform:translate(-50%,-20px);width:calc(100% - 36px);max-width:380px;padding:15px;background:var(--toast-background);border:1px solid var(--green);border-radius:12px;z-index:10000;opacity:0;visibility:hidden;transition:.3s}.toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}.toast strong{color:var(--gold);display:block;margin-bottom:5px}.toast span{color:var(--toast-text);font-size:13px}.theme-status{font-size:12px;color:var(--muted);margin-top:12px}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 14px}.locked-card{border:1px dashed var(--input-border);border-radius:12px;padding:20px;background:var(--card);color:var(--muted);line-height:1.6}.locked-card strong{display:block;color:var(--gold);font-size:16px;margin-bottom:8px}.page-note{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 14px}
 @keyframes spin{to{transform:rotate(360deg)}}@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}@keyframes glow{50%{text-shadow:0 0 8px #d6b97855}}
 @media(min-width:700px){.summary-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.month-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
@@ -19,27 +19,72 @@ body[data-theme="black-blue"]{--background:#101820;--green:#38BDF8;--gold:#7DD3F
 <body data-theme="dark-green-gold">
 <div class="toast" id="toast"><strong id="toastTitle">আলহামদুলিল্লাহ!</strong><span id="toastMessage"></span></div>
 <div class="loading-screen" id="loadingScreen"><div class="loading-brand">HASAN ALAMIN</div><div class="spinner"></div><p class="loading-text">ড্যাশবোর্ড প্রস্তুত হচ্ছে...</p></div>
+
 <main class="container" id="dashboardContent" style="display:none">
-<header><div class="header-row"><div><div class="brand">HASAN ALAMIN</div><div class="subtitle">Money Management Dashboard</div></div><div class="header-actions"><div class="theme-dots" aria-label="Dashboard themes"><button class="theme-dot" data-theme="dark-green-gold" style="background:linear-gradient(135deg,#101B19 50%,#D6B978 50%)" aria-label="Dark Green and Gold"></button><button class="theme-dot" data-theme="lavender-purple" style="background:linear-gradient(135deg,#211A35 50%,#A78BFA 50%)" aria-label="Lavender and Purple"></button><button class="theme-dot" data-theme="ocean-blue" style="background:linear-gradient(135deg,#102235 50%,#38BDF8 50%)" aria-label="Ocean Blue"></button><button class="theme-dot" data-theme="rose-pink" style="background:linear-gradient(135deg,#301B27 50%,#F472B6 50%)" aria-label="Rose Pink"></button><button class="theme-dot" data-theme="black-gold" style="background:linear-gradient(135deg,#111 50%,#D6B978 50%)" aria-label="Black and Gold"></button><button class="theme-dot" data-theme="black-blue" style="background:linear-gradient(135deg,#101820 50%,#38BDF8 50%)" aria-label="Black and Blue"></button></div><button id="menuToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></div></div></header>
+<header><div class="header-row"><div><div class="brand">HASAN ALAMIN</div><div class="subtitle">Money Management Dashboard</div></div><div class="header-actions"><div class="theme-dots" aria-label="Dashboard themes">
+<button class="theme-dot" data-theme="dark-green-gold" style="background:linear-gradient(135deg,#101B19 50%,#D6B978 50%)" aria-label="Dark Green and Gold"></button>
+<button class="theme-dot" data-theme="lavender-purple" style="background:linear-gradient(135deg,#211A35 50%,#A78BFA 50%)" aria-label="Lavender and Purple"></button>
+<button class="theme-dot" data-theme="ocean-blue" style="background:linear-gradient(135deg,#102235 50%,#38BDF8 50%)" aria-label="Ocean Blue"></button>
+<button class="theme-dot" data-theme="rose-pink" style="background:linear-gradient(135deg,#301B27 50%,#F472B6 50%)" aria-label="Rose Pink"></button>
+<button class="theme-dot" data-theme="black-gold" style="background:linear-gradient(135deg,#111 50%,#D6B978 50%)" aria-label="Black and Gold"></button>
+<button class="theme-dot" data-theme="black-blue" style="background:linear-gradient(135deg,#101820 50%,#38BDF8 50%)" aria-label="Black and Blue"></button>
+</div><button id="menuToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></div></div></header>
+
 <h2 class="welcome" id="welcomeMessage">Welcome back!</h2>
-<section id="overviewPage" class="page active"><h3 class="section-title">Overview</h3>
+
+<section id="overviewPage" class="page active">
+<h3 class="section-title">Overview</h3>
 <div class="summary-grid">
-<div class="summary-card"><p class="summary-label">Total Income</p><p class="summary-value" id="totalIncome">0.00</p></div>
+<div class="summary-card"><p class="summary-label" id="incomeSummaryLabel">Total Income</p><p class="summary-value" id="totalIncome">0.00</p></div>
 <div class="summary-card"><p class="summary-label">Total Expense</p><p class="summary-value expense" id="totalExpense">0.00</p></div>
 <div class="summary-card"><p class="summary-label">Current Balance</p><p class="summary-value" id="currentBalance">0.00</p></div>
-<div class="summary-card"><p class="summary-label">Total Savings</p><p class="summary-value" id="totalSavings">0.00</p></div>
-<div class="summary-card"><p class="summary-label">Total Loans</p><p class="summary-value" id="totalLoans">0.00</p></div>
+<div class="summary-card" id="savingsSummaryCard"><p class="summary-label">Total Savings</p><p class="summary-value" id="totalSavings">0.00</p></div>
+<div class="summary-card" id="loansSummaryCard"><p class="summary-label">Total Loans</p><p class="summary-value" id="totalLoans">0.00</p></div>
 </div>
-<div class="month-grid"><div class="month-card"><label for="incomeMonth">Monthly Income</label><input type="month" id="incomeMonth"><p class="month-result" id="monthlyIncome">0.00</p></div><div class="month-card"><label for="dutyMonth">Duty Expense — Monthly</label><input type="month" id="dutyMonth"><p class="month-result" id="monthlyDutyExpense">0.00</p></div></div>
+<div class="month-grid">
+<div class="month-card"><label for="incomeMonth" id="incomeMonthLabel">Monthly Income</label><input type="month" id="incomeMonth"><p class="month-result" id="monthlyIncome">0.00</p></div>
+<div class="month-card"><label for="dutyMonth" id="expenseMonthLabel">Monthly Expense</label><input type="month" id="dutyMonth"><p class="month-result" id="monthlyDutyExpense">0.00</p></div>
+</div>
 <h3 class="section-title">Recent Transactions</h3><div id="recentTransactions" class="content-card"><p class="empty">No transactions yet.</p></div>
 <h3 class="section-title">Appearance & Themes</h3><div class="content-card"><p class="hint">প্রতিটি অ্যাকাউন্টের থিম আলাদাভাবে সংরক্ষিত হবে।</p><div class="theme-status" id="themeStatus">Account theme</div></div>
 </section>
-<section id="financePage" class="page"><h3 class="section-title">Finance</h3><div class="form-card"><h3 class="section-title" id="formHeading">Add Transaction</h3><form id="transactionForm"><div class="form-group"><label for="transactionType">Transaction Type</label><select id="transactionType" required><option value="">Select Type</option><option value="Income">Income</option><option value="Expense">Expense</option><option value="Savings">Savings</option><option value="Loans">Loans</option></select></div><div class="form-group"><label for="transactionAmount" id="amountLabel">Amount</label><input id="transactionAmount" type="number" min="0.01" step="0.01" required placeholder="Enter amount"></div><div class="form-group"><label for="transactionCategory">Category</label><select id="transactionCategory" required><option value="">Select Category</option></select></div><div class="form-group"><label for="transactionDate">Date</label><input id="transactionDate" type="date" min="2027-01-01" required></div><div class="form-group"><label for="transactionNotes">Notes (Optional)</label><textarea id="transactionNotes" placeholder="Write notes..."></textarea></div><button class="save-button" type="submit" id="saveTransaction">Save Transaction</button><button class="cancel-button" type="button" id="cancelEdit" style="display:none">Cancel Edit</button></form></div><div class="filter-row" id="financeFilters"><button class="filter-button active" data-filter="All">All</button><button class="filter-button" data-filter="Income">Income</button><button class="filter-button" data-filter="Expense">Expense</button><button class="filter-button" data-filter="Savings">Savings</button><button class="filter-button" data-filter="Loans">Loans</button></div><div id="financeRecords"></div></section>
+
+<section id="financePage" class="page">
+<h3 class="section-title" id="financeHeading">Finance — Current System</h3>
+<p class="page-note" id="financeModeNote"></p>
+<div class="form-card">
+<h3 class="section-title" id="formHeading">Add Transaction</h3>
+<form id="transactionForm">
+<div class="form-group"><label for="transactionType">Transaction Type</label><select id="transactionType" required><option value="">Select Type</option><option value="Income">Income</option><option value="Expense">Expense</option><option value="Savings" class="new-rule-option">Savings</option><option value="Loans" class="new-rule-option">Loans</option></select></div>
+<div class="form-group"><label for="transactionAmount" id="amountLabel">Amount</label><input id="transactionAmount" type="number" min="0.01" step="0.01" required placeholder="Enter amount"></div>
+<div class="form-group"><label for="transactionCategory">Category</label><select id="transactionCategory" required><option value="">Select Category</option></select></div>
+<div class="form-group"><label for="transactionDate">Date</label><input id="transactionDate" type="date" required></div>
+<div class="form-group"><label for="transactionNotes">Notes (Optional)</label><textarea id="transactionNotes" placeholder="Write notes..."></textarea></div>
+<button class="save-button" type="submit" id="saveTransaction">Save Transaction</button>
+<button class="cancel-button" type="button" id="cancelEdit" style="display:none">Cancel Edit</button>
+</form></div>
+<div class="filter-row" id="financeFilters">
+<button class="filter-button active" data-filter="All">All</button><button class="filter-button" data-filter="Income" id="incomeFilterButton">Income</button><button class="filter-button" data-filter="Expense">Expense</button><button class="filter-button new-rule-filter" data-filter="Savings">Savings</button><button class="filter-button new-rule-filter" data-filter="Loans">Loans</button>
+</div>
+<div id="financeRecords"></div>
+</section>
+
 <section id="savingsPage" class="page"><h3 class="section-title">Savings</h3><div class="month-card"><label for="savingsMonth">Select Month</label><input type="month" id="savingsMonth"><p class="month-result" id="monthlySavings">0.00</p></div><div id="savingsBreakdown" class="content-card"></div><h3 class="section-title" style="margin-top:18px">Savings Records</h3><div id="savingsRecords"></div></section>
 <section id="loansPage" class="page"><h3 class="section-title">Loans</h3><div class="content-card"><p class="hint">লোনের বাকি পরিমাণ কমাতে সংশ্লিষ্ট Loan Record-এর Edit ব্যবহার করে Amount আপডেট কর। Savings-এর প্রতিটি ক্যাটাগরিতে মাসের শেষ/সর্বশেষ Balance লিখবে; পুরোনো মাসের হিসাব আলাদা থাকবে।</p><p class="summary-value" id="loanPageTotal">0.00</p></div><div id="loanRecords"></div></section>
 <section id="reportsPage" class="page"><h3 class="section-title">Reports</h3><div class="month-card"><label for="educationMonth">Araf Education — Monthly</label><input type="month" id="educationMonth"><p class="month-result" id="educationTotal">0.00</p></div><div id="educationBreakdown" class="content-card"></div><div class="content-card"><p class="hint">Reports-এ হিসাব কেবল বর্তমান লগইন করা অ্যাকাউন্টের নিজস্ব রেকর্ড থেকে তৈরি হয়।</p></div></section>
-<nav class="side-menu" id="sideMenu"><button class="menu-item active" data-page="overview">Overview</button><button class="menu-item" data-page="finance">Finance</button><button class="menu-item" data-page="savings">Savings</button><button class="menu-item" data-page="loans">Loans</button><button class="menu-item" data-page="reports">Reports</button><hr class="menu-divider"><button class="menu-item menu-logout" id="logoutButton">Logout</button></nav>
+<section id="previousRecordsPage" class="page"><h3 class="section-title">Previous Records</h3><p class="page-note">১ জানুয়ারি ২০২৭-এর আগের সব রেকর্ড এখানে আলাদাভাবে দেখা যাবে। এই তালিকা থেকে রেকর্ড পরিবর্তন বা মুছে ফেলা যাবে না, যাতে পুরোনো হিসাব সুরক্ষিত থাকে।</p><div class="month-card"><label for="previousMonth">Filter by Month (Optional)</label><input type="month" id="previousMonth"></div><div class="filter-row" id="previousFilters"><button class="filter-button active" data-previous-filter="All">All</button><button class="filter-button" data-previous-filter="Income">Income</button><button class="filter-button" data-previous-filter="Expense">Expense</button></div><div id="previousRecordsList"></div></section>
+
+<nav class="side-menu" id="sideMenu">
+<button class="menu-item active" data-page="overview">Overview</button>
+<button class="menu-item" data-page="finance">Finance</button>
+<button class="menu-item new-rule-menu" data-page="savings">Savings</button>
+<button class="menu-item new-rule-menu" data-page="loans">Loans</button>
+<button class="menu-item new-rule-menu" data-page="reports">Reports</button>
+<button class="menu-item" data-page="previousRecords">Previous Records</button>
+<hr class="menu-divider"><button class="menu-item menu-logout" id="logoutButton">Logout</button>
+</nav>
 </main>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 'use strict';
@@ -48,68 +93,228 @@ const SUPABASE_PUBLISHABLE_KEY='sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a';
 const supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 const NEW_RULES_START='2027-01-01';
 const THEMES=['dark-green-gold','lavender-purple','ocean-blue','rose-pink','black-gold','black-blue'];
-let currentUser=null,currentRole=null,transactions=[],editingId=null,activeFilter='All',toastTimer=null;
+let currentUser=null,currentRole=null,transactions=[],editingId=null,activeFilter='All',previousFilter='All',toastTimer=null;
 const $=id=>document.getElementById(id);
 const currency=()=>currentRole==='admin'?'QAR':'BDT';
 const fmt=n=>Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 const isNahida=()=>currentRole==='observer';
-const monthNow=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+const localDate=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const monthNow=()=>localDate().slice(0,7);
+const newRulesActive=()=>localDate()>=NEW_RULES_START;
 function toast(message){$('toastMessage').textContent=message;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),3300)}
-function applyTheme(theme){const t=THEMES.includes(theme)?theme:THEMES[0];document.body.dataset.theme=t;document.querySelectorAll('[data-theme]').forEach(b=>b.classList.toggle('active',b.dataset.theme===t));}
-async function saveTheme(theme){try{const {error}=await supabaseClient.auth.updateUser({data:{...(currentUser.user_metadata||{}),dashboard_theme:theme}});if(error)throw error;currentUser.user_metadata={...(currentUser.user_metadata||{}),dashboard_theme:theme};applyTheme(theme);toast('থিম সংরক্ষণ হয়েছে।');}catch(e){alert('Theme save failed: '+e.message)}}
+function applyTheme(theme){const t=THEMES.includes(theme)?theme:THEMES[0];document.body.dataset.theme=t;document.querySelectorAll('.theme-dot').forEach(b=>b.classList.toggle('active',b.dataset.theme===t))}
+async function saveTheme(theme){try{const {error}=await supabaseClient.auth.updateUser({data:{...(currentUser.user_metadata||{}),dashboard_theme:theme}});if(error)throw error;currentUser.user_metadata={...(currentUser.user_metadata||{}),dashboard_theme:theme};applyTheme(theme);toast('থিম সংরক্ষণ হয়েছে।')}catch(e){alert('Theme save failed: '+e.message)}}
 document.querySelectorAll('.theme-dot').forEach(b=>b.addEventListener('click',()=>saveTheme(b.dataset.theme)));
-function showPage(name){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===name+'Page'));document.querySelectorAll('.menu-item[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));document.body.classList.remove('menu-open');$('menuToggle').setAttribute('aria-expanded','false');window.scrollTo(0,0);if(name==='savings')renderSavings();if(name==='loans')renderLoans();if(name==='reports')renderEducationReport();}
-document.querySelectorAll('.menu-item[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-$('menuToggle').addEventListener('click',()=>{const open=document.body.classList.toggle('menu-open');$('menuToggle').setAttribute('aria-expanded',String(open))});
+
 function configureAccountLabels(){
- if(!isNahida())return;
- const incomeOption=$('transactionType').querySelector('option[value="Income"]');
- if(incomeOption)incomeOption.textContent='Add Balance';
- const incomeFilter=document.querySelector('[data-filter="Income"]');
- if(incomeFilter)incomeFilter.textContent='Balance';
- $('totalIncome').previousElementSibling.textContent='Total Balance';
- $('incomeMonth').parentElement.querySelector('label').textContent='Monthly Balance';
- $('dutyMonth').parentElement.querySelector('label').textContent='Monthly Expense';
+ if(!isNahida()){
+  $('incomeSummaryLabel').textContent='Total Income';
+  $('incomeMonthLabel').textContent='Monthly Income';
+  $('incomeFilterButton').textContent='Income';
+ }else{
+  $('incomeSummaryLabel').textContent='Total Balance';
+  $('incomeMonthLabel').textContent='Monthly Balance';
+  $('incomeFilterButton').textContent='Balance';
+ }
+ $('expenseMonthLabel').textContent=newRulesActive()&&!isNahida()?'Duty Expense — Monthly':'Monthly Expense';
+ $('transactionType').querySelector('option[value="Income"]').textContent=isNahida()?'Add Balance':'Income';
 }
-function categoriesFor(type){if(currentRole==='admin'){
- if(type==='Income')return ['Food Delivery','Web Development','Forex','Business','Others'];
- if(type==='Expense')return ['Family Expense','Nahida Expense','Duty Expense — বাইকের তেল','Duty Expense — মবিল','Duty Expense — বাইকের কাজ','Duty Expense — মোবাইল বিল','Duty Expense — বাসা ভাড়া','Duty Expense — বাইক ইস্তিমারা বিল','Duty Expense — মাসিক খাওয়া'];
- if(type==='Savings')return ['iPay Wallet Balance','Personal Bank Balance'];
- if(type==='Loans')return ['Personal Loan'];
-}else{
- if(type==='Income')return ['From Husband','Others'];
- if(type==='Expense')return ['Self Expense','Others','Araf','Anveer','Both','Medicine Bill','Araf Education — স্কুলের বেতন','Araf Education — শিক্ষা উপকরণ','Araf Education — যাতায়াত ভাড়া','Araf Education — স্কুলের টিফিন বিল'];
- if(type==='Savings')return ['Personal Savings','Islami Bank Balance','City Bank Balance'];
- if(type==='Loans')return ['Loan'];
-}return []}
-function refreshCategoryOptions(selected=''){const type=$('transactionType').value;const sel=$('transactionCategory');sel.innerHTML='<option value="">Select Category</option>';categoriesFor(type).forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;sel.appendChild(o)});if(selected){if(![...sel.options].some(o=>o.value===selected)){const legacy=document.createElement('option');legacy.value=selected;legacy.textContent=selected+' (Legacy)';sel.appendChild(legacy)}sel.value=selected}$('amountLabel').textContent='Amount ('+currency()+')'}
+function configureYearMode(){
+ const active=newRulesActive();
+ document.querySelectorAll('.new-rule-menu').forEach(b=>{b.disabled=!active;b.title=active?'':'১ জানুয়ারি ২০২৭ থেকে চালু হবে'});
+ document.querySelectorAll('.new-rule-option,.new-rule-filter').forEach(el=>{el.hidden=!active});
+ $('savingsSummaryCard').style.display=active?'':'none';
+ $('loansSummaryCard').style.display=active?'':'none';
+ $('financeHeading').textContent=active?'Finance — 2027 System':'Finance — Current System';
+ $('financeModeNote').textContent=active?'২০২৭ সালের নতুন Finance নিয়ম চালু আছে।':'বর্তমান পুরোনো Finance নিয়ম চালু আছে। ২০২৭ সালের নতুন অপশন ১ জানুয়ারি ২০২৭ থেকে স্বয়ংক্রিয়ভাবে চালু হবে।';
+ $('transactionDate').max=active?'': '2026-12-31';
+ $('transactionDate').min='';
+ configureAccountLabels();
+}
+function categoriesFor(type){
+ const modern=newRulesActive();
+ if(currentRole==='admin'){
+  if(type==='Income')return ['Food Delivery','Web Development','Forex','Business','Others'];
+  if(type==='Expense'){
+   const old=['Family Expense','Nahida Expense','Personal Expense','Others'];
+   const added=['Duty Expense — বাইকের তেল','Duty Expense — মবিল','Duty Expense — বাইকের কাজ','Duty Expense — মোবাইল বিল','Duty Expense — বাসা ভাড়া','Duty Expense — বাইক ইস্তিমারা বিল','Duty Expense — মাসিক খাওয়া'];
+   return modern?[...old,...added]:old;
+  }
+  if(modern&&type==='Savings')return ['iPay Wallet Balance','Personal Bank Balance'];
+  if(modern&&type==='Loans')return ['Personal Loan'];
+ }else{
+  if(type==='Income')return ['From Husband','Others'];
+  if(type==='Expense'){
+   const old=['For Araf','For Anveer','Vehicle Rent','Self Expense','Personal','Others'];
+   const added=['Araf','Anveer','Both','Medicine Bill','Araf Education — স্কুলের বেতন','Araf Education — শিক্ষা উপকরণ','Araf Education — যাতায়াত ভাড়া','Araf Education — স্কুলের টিফিন বিল'];
+   return modern?[...old,...added]:old;
+  }
+  if(modern&&type==='Savings')return ['Personal Savings','Islami Bank Balance','City Bank Balance'];
+  if(modern&&type==='Loans')return ['Loan'];
+ }
+ return [];
+}
+function refreshCategoryOptions(selected=''){
+ const type=$('transactionType').value,sel=$('transactionCategory');
+ sel.innerHTML='<option value="">Select Category</option>';
+ categoriesFor(type).forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;sel.appendChild(o)});
+ if(selected&&!([...sel.options].some(o=>o.value===selected))){const legacy=document.createElement('option');legacy.value=selected;legacy.textContent=selected+' (Legacy)';sel.appendChild(legacy)}
+ if(selected)sel.value=selected;
+ $('amountLabel').textContent='Amount ('+currency()+')';
+}
 $('transactionType').addEventListener('change',()=>refreshCategoryOptions());
+
+function showPage(name){
+ const target=$(name+'Page');if(!target)return;
+ if(['savings','loans','reports'].includes(name)&&!newRulesActive()){toast('এই অপশন ১ জানুয়ারি ২০২৭ থেকে চালু হবে।');return}
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p===target));
+ document.querySelectorAll('.menu-item[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
+ document.body.classList.remove('menu-open');$('menuToggle').setAttribute('aria-expanded','false');window.scrollTo(0,0);
+ if(name==='savings')renderSavings();if(name==='loans')renderLoans();if(name==='reports')renderEducationReport();if(name==='previousRecords')renderPreviousRecords();
+}
+document.querySelectorAll('.menu-item[data-page]').forEach(b=>b.addEventListener('click',()=>{if(b.disabled)return;showPage(b.dataset.page)}));
+$('menuToggle').addEventListener('click',()=>{const open=document.body.classList.toggle('menu-open');$('menuToggle').setAttribute('aria-expanded',String(open))});
+
 function sum(records,type){return records.filter(r=>r.transaction_type===type).reduce((s,r)=>s+Number(r.amount),0)}
 function latestByCategory(records){const latest=new Map();records.forEach(r=>{if(!latest.has(r.category))latest.set(r.category,r)});return [...latest.values()]}
 function savingsBalance(records){return latestByCategory(records.filter(r=>r.transaction_type==='Savings')).reduce((s,r)=>s+Number(r.amount),0)}
 function isDuty(r){return r.transaction_type==='Expense'&&String(r.category||'').startsWith('Duty Expense — ')}
 function isEducation(r){return r.transaction_type==='Expense'&&String(r.category||'').startsWith('Araf Education — ')}
 function monthOf(r){return String(r.transaction_date||'').slice(0,7)}
-function recordCard(r){const el=document.createElement('article');el.className='record-card';const t=document.createElement('p');t.className='record-type';t.textContent=r.transaction_type+' • '+r.category;const a=document.createElement('p');a.className='record-amount';a.textContent=fmt(r.amount)+' '+currency();const d=document.createElement('p');d.className='record-date';d.textContent=r.transaction_date;const n=document.createElement('p');n.className='record-notes';n.textContent=r.notes||'—';el.append(t,a,d,n);const actions=document.createElement('div');actions.className='record-actions';const edit=document.createElement('button');edit.className='edit-button';edit.type='button';edit.textContent='Edit';edit.addEventListener('click',()=>editTransaction(r.id));const del=document.createElement('button');del.className='delete-button';del.type='button';del.textContent='Delete';del.addEventListener('click',()=>deleteTransaction(r.id));actions.append(edit,del);el.append(actions);return el}
-function renderList(containerId,records){const c=$(containerId);c.innerHTML='';if(!records.length){c.innerHTML='<div class="content-card"><p class="empty">No records found.</p></div>';return}records.forEach(r=>c.appendChild(recordCard(r)))}
-function renderFinance(){let list=transactions.filter(r=>activeFilter==='All'||r.transaction_type===activeFilter);renderList('financeRecords',list)}
+function recordCard(r,readOnly=false){
+ const el=document.createElement('article');el.className='record-card';
+ const t=document.createElement('p');t.className='record-type';t.textContent=(r.transaction_type==='Income'&&isNahida()?'Add Balance':r.transaction_type)+' • '+r.category;
+ const a=document.createElement('p');a.className='record-amount';a.textContent=fmt(r.amount)+' '+currency();
+ const d=document.createElement('p');d.className='record-date';d.textContent=r.transaction_date;
+ const n=document.createElement('p');n.className='record-notes';n.textContent=r.notes||'—';el.append(t,a,d,n);
+ if(!readOnly){
+  const actions=document.createElement('div');actions.className='record-actions';
+  const edit=document.createElement('button');edit.className='edit-button';edit.type='button';edit.textContent='Edit';edit.addEventListener('click',()=>editTransaction(r.id));
+  const del=document.createElement('button');del.className='delete-button';del.type='button';del.textContent='Delete';del.addEventListener('click',()=>deleteTransaction(r.id));
+  actions.append(edit,del);el.append(actions);
+ }
+ return el;
+}
+function renderList(containerId,records,readOnly=false){
+ const c=$(containerId);c.innerHTML='';
+ if(!records.length){c.innerHTML='<div class="content-card"><p class="empty">No records found.</p></div>';return}
+ records.forEach(r=>c.appendChild(recordCard(r,readOnly)));
+}
+function renderFinance(){
+ let list=transactions.filter(r=>r.transaction_date>=NEW_RULES_START?newRulesActive():!newRulesActive());
+ if(!newRulesActive())list=transactions.filter(r=>r.transaction_date<NEW_RULES_START);
+ if(activeFilter!=='All')list=list.filter(r=>r.transaction_type===activeFilter);
+ renderList('financeRecords',list);
+}
+function renderPreviousRecords(){
+ const m=$('previousMonth').value;
+ let list=transactions.filter(r=>r.transaction_date<NEW_RULES_START);
+ if(m)list=list.filter(r=>monthOf(r)===m);
+ if(previousFilter!=='All')list=list.filter(r=>r.transaction_type===previousFilter);
+ renderList('previousRecordsList',list,true);
+}
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{activeFilter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));renderFinance()}));
-async function loadTransactions(){const {data,error}=await supabaseClient.from('finance_transactions').select('*').eq('user_id',currentUser.id).order('transaction_date',{ascending:false}).order('id',{ascending:false});if(error)throw error;transactions=data||[];renderFinance();updateOverview();renderSavings();renderLoans();renderEducationReport()}
-$('transactionForm').addEventListener('submit',async e=>{e.preventDefault();const type=$('transactionType').value,date=$('transactionDate').value;if(!type||!$('transactionCategory').value)return;if(!editingId&&date<NEW_RULES_START){alert('নতুন নিয়ম ১ জানুয়ারি ২০২৭ থেকে কার্যকর। নতুন রেকর্ডের তারিখ ১ জানুয়ারি ২০২৭ বা পরের তারিখ দিন।');return}if(editingId){const old=transactions.find(r=>String(r.id)===String(editingId));if(old&&old.transaction_date<NEW_RULES_START&&date<NEW_RULES_START&&type!==old.transaction_type){alert('পুরোনো রেকর্ডের Transaction Type পরিবর্তন করা যাবে না।');return}}
- const wasEditing=editingId!==null;const payload={user_id:currentUser.id,transaction_type:type,amount:Number($('transactionAmount').value),category:$('transactionCategory').value,transaction_date:date,notes:$('transactionNotes').value.trim()};let result;if(wasEditing)result=await supabaseClient.from('finance_transactions').update(payload).eq('id',editingId).eq('user_id',currentUser.id);else result=await supabaseClient.from('finance_transactions').insert(payload);if(result.error){alert('Save failed: '+result.error.message);return}cancelEdit();await loadTransactions();toast(wasEditing?'রেকর্ড আপডেট হয়েছে।':'নতুন রেকর্ড সংরক্ষণ হয়েছে।')});
-function editTransaction(id){const r=transactions.find(x=>String(x.id)===String(id));if(!r)return;editingId=id;$('transactionType').value=r.transaction_type;refreshCategoryOptions(r.category);$('transactionAmount').value=r.amount;$('transactionDate').min=r.transaction_date<NEW_RULES_START?'':NEW_RULES_START;$('transactionDate').value=r.transaction_date;$('transactionNotes').value=r.notes||'';$('formHeading').textContent='Edit Transaction';$('saveTransaction').textContent='Update Transaction';$('cancelEdit').style.display='block';showPage('finance');$('transactionForm').scrollIntoView({behavior:'smooth'})}
-function cancelEdit(){editingId=null;$('transactionForm').reset();$('transactionDate').min=NEW_RULES_START;$('formHeading').textContent='Add Transaction';$('saveTransaction').textContent='Save Transaction';$('cancelEdit').style.display='none';refreshCategoryOptions()}
+document.querySelectorAll('[data-previous-filter]').forEach(b=>b.addEventListener('click',()=>{previousFilter=b.dataset.previousFilter;document.querySelectorAll('[data-previous-filter]').forEach(x=>x.classList.toggle('active',x===b));renderPreviousRecords()}));
+$('previousMonth').addEventListener('change',renderPreviousRecords);
+
+async function loadTransactions(){
+ const {data,error}=await supabaseClient.from('finance_transactions').select('*').eq('user_id',currentUser.id).order('transaction_date',{ascending:false}).order('id',{ascending:false});
+ if(error)throw error;
+ transactions=data||[];
+ renderFinance();updateOverview();renderSavings();renderLoans();renderEducationReport();renderPreviousRecords();
+}
+$('transactionForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const type=$('transactionType').value,date=$('transactionDate').value,category=$('transactionCategory').value;
+ if(!type||!category||!date)return;
+ const modern=newRulesActive();
+ if(!modern&&(type==='Savings'||type==='Loans')){alert('Savings ও Loans অপশন ১ জানুয়ারি ২০২৭ থেকে চালু হবে।');return}
+ if(!modern&&date>=NEW_RULES_START){alert('২০২৭ সালের নতুন Finance নিয়ম ১ জানুয়ারি ২০২৭ থেকে চালু হবে।');return}
+ if(modern&&date<NEW_RULES_START){alert('২০২৬ সালের আগের রেকর্ড Previous Records অপশনে দেখা যাবে। নতুন নিয়মে ১ জানুয়ারি ২০২৭ বা পরের তারিখ ব্যবহার কর।');return}
+ if(editingId){
+  const old=transactions.find(r=>String(r.id)===String(editingId));
+  if(old&&old.transaction_date<NEW_RULES_START&&date>=NEW_RULES_START){alert('পুরোনো রেকর্ডকে নতুন নিয়মের রেকর্ডে পরিবর্তন করা যাবে না।');return}
+  if(old&&old.transaction_date>=NEW_RULES_START&&date<NEW_RULES_START){alert('নতুন নিয়মের রেকর্ডকে পুরোনো সময়ের রেকর্ডে পরিবর্তন করা যাবে না।');return}
+ }
+ const wasEditing=editingId!==null;
+ const payload={user_id:currentUser.id,transaction_type:type,amount:Number($('transactionAmount').value),category,transaction_date:date,notes:$('transactionNotes').value.trim()};
+ let result;
+ if(wasEditing)result=await supabaseClient.from('finance_transactions').update(payload).eq('id',editingId).eq('user_id',currentUser.id);
+ else result=await supabaseClient.from('finance_transactions').insert(payload);
+ if(result.error){alert('Save failed: '+result.error.message);return}
+ cancelEdit();await loadTransactions();toast(wasEditing?'রেকর্ড আপডেট হয়েছে।':'নতুন রেকর্ড সংরক্ষণ হয়েছে।');
+});
+function editTransaction(id){
+ const r=transactions.find(x=>String(x.id)===String(id));if(!r)return;
+ if(r.transaction_date<NEW_RULES_START&&newRulesActive()){toast('পুরোনো রেকর্ড Previous Records-এ নিরাপদে রাখা হয়েছে।');return}
+ editingId=id;$('transactionType').value=r.transaction_type;refreshCategoryOptions(r.category);
+ $('transactionAmount').value=r.amount;$('transactionDate').value=r.transaction_date;$('transactionNotes').value=r.notes||'';
+ $('formHeading').textContent='Edit Transaction';$('saveTransaction').textContent='Update Transaction';$('cancelEdit').style.display='block';
+ showPage('finance');$('transactionForm').scrollIntoView({behavior:'smooth'});
+}
+function cancelEdit(){editingId=null;$('transactionForm').reset();$('formHeading').textContent='Add Transaction';$('saveTransaction').textContent='Save Transaction';$('cancelEdit').style.display='none';refreshCategoryOptions()}
 $('cancelEdit').addEventListener('click',cancelEdit);
-async function deleteTransaction(id){if(!confirm('এই রেকর্ডটি মুছে ফেলতে চাস?'))return;const {error}=await supabaseClient.from('finance_transactions').delete().eq('id',id).eq('user_id',currentUser.id);if(error){alert('Delete failed: '+error.message);return}await loadTransactions();toast('রেকর্ড মুছে ফেলা হয়েছে।')}
-function updateOverview(){const inc=sum(transactions,'Income'),exp=sum(transactions,'Expense'),sav=savingsBalance(transactions),loan=sum(transactions,'Loans');$('totalIncome').textContent=fmt(inc)+' '+currency();$('totalExpense').textContent=fmt(exp)+' '+currency();$('currentBalance').textContent=fmt(inc-exp-sav)+' '+currency();$('totalSavings').textContent=fmt(sav)+' '+currency();$('totalLoans').textContent=fmt(loan)+' '+currency();const im=$('incomeMonth').value,dm=$('dutyMonth').value;$('monthlyIncome').textContent=fmt(transactions.filter(r=>r.transaction_type==='Income'&&monthOf(r)===im).reduce((s,r)=>s+Number(r.amount),0))+' '+currency();const monthlyExpenseRows=transactions.filter(r=>r.transaction_type==='Expense'&&monthOf(r)===dm&&(isNahida()||isDuty(r)));$('monthlyDutyExpense').textContent=fmt(monthlyExpenseRows.reduce((s,r)=>s+Number(r.amount),0))+' '+currency();renderList('recentTransactions',transactions.slice(0,5))}
+async function deleteTransaction(id){
+ const r=transactions.find(x=>String(x.id)===String(id));if(!r)return;
+ if(r.transaction_date<NEW_RULES_START&&newRulesActive()){alert('Previous Records থেকে পুরোনো রেকর্ড মুছে ফেলা যাবে না।');return}
+ if(!confirm('এই রেকর্ডটি মুছে ফেলতে চাস?'))return;
+ const {error}=await supabaseClient.from('finance_transactions').delete().eq('id',id).eq('user_id',currentUser.id);
+ if(error){alert('Delete failed: '+error.message);return}
+ await loadTransactions();toast('রেকর্ড মুছে ফেলা হয়েছে।');
+}
+function updateOverview(){
+ const inc=sum(transactions,'Income'),exp=sum(transactions,'Expense'),sav=newRulesActive()?savingsBalance(transactions):0,loan=newRulesActive()?sum(transactions,'Loans'):0;
+ $('totalIncome').textContent=fmt(inc)+' '+currency();$('totalExpense').textContent=fmt(exp)+' '+currency();
+ $('currentBalance').textContent=fmt(inc-exp-sav)+' '+currency();$('totalSavings').textContent=fmt(sav)+' '+currency();$('totalLoans').textContent=fmt(loan)+' '+currency();
+ const im=$('incomeMonth').value,dm=$('dutyMonth').value;
+ $('monthlyIncome').textContent=fmt(transactions.filter(r=>r.transaction_type==='Income'&&monthOf(r)===im).reduce((s,r)=>s+Number(r.amount),0))+' '+currency();
+ const monthlyExpenseRows=transactions.filter(r=>r.transaction_type==='Expense'&&monthOf(r)===dm&&(newRulesActive()&&!isNahida()?isDuty(r):true));
+ $('monthlyDutyExpense').textContent=fmt(monthlyExpenseRows.reduce((s,r)=>s+Number(r.amount),0))+' '+currency();
+ renderList('recentTransactions',transactions.slice(0,5),true);
+}
 ['incomeMonth','dutyMonth'].forEach(id=>$(id).addEventListener('change',updateOverview));
-function renderSavings(){const m=$('savingsMonth').value;const rows=transactions.filter(r=>r.transaction_type==='Savings'&&monthOf(r)===m);const monthBalances=latestByCategory(rows);$('monthlySavings').textContent=fmt(monthBalances.reduce((s,r)=>s+Number(r.amount),0))+' '+currency();const groups={};monthBalances.forEach(r=>groups[r.category]=Number(r.amount));$('savingsBreakdown').innerHTML='';if(!Object.keys(groups).length)$('savingsBreakdown').innerHTML='<p class="empty">এই মাসে সঞ্চয়ের রেকর্ড নেই।</p>';Object.entries(groups).forEach(([k,v])=>{const p=document.createElement('p');p.className='record-notes';p.style.marginBottom='9px';p.textContent=k+': '+fmt(v)+' '+currency();$('savingsBreakdown').appendChild(p)});renderList('savingsRecords',transactions.filter(r=>r.transaction_type==='Savings'))}
+function renderSavings(){
+ if(!newRulesActive())return;
+ const m=$('savingsMonth').value,rows=transactions.filter(r=>r.transaction_type==='Savings'&&monthOf(r)===m),monthBalances=latestByCategory(rows);
+ $('monthlySavings').textContent=fmt(monthBalances.reduce((s,r)=>s+Number(r.amount),0))+' '+currency();
+ const groups={};monthBalances.forEach(r=>groups[r.category]=Number(r.amount));
+ $('savingsBreakdown').innerHTML='';
+ if(!Object.keys(groups).length)$('savingsBreakdown').innerHTML='<p class="empty">এই মাসে সঞ্চয়ের রেকর্ড নেই।</p>';
+ Object.entries(groups).forEach(([k,v])=>{const p=document.createElement('p');p.className='record-notes';p.style.marginBottom='9px';p.textContent=k+': '+fmt(v)+' '+currency();$('savingsBreakdown').appendChild(p)});
+ renderList('savingsRecords',transactions.filter(r=>r.transaction_type==='Savings'));
+}
 $('savingsMonth').addEventListener('change',renderSavings);
-function renderLoans(){const rows=transactions.filter(r=>r.transaction_type==='Loans');$('loanPageTotal').textContent=fmt(sum(rows,'Loans'))+' '+currency();renderList('loanRecords',rows)}
-function renderEducationReport(){if(!isNahida()){$('educationBreakdown').innerHTML='<p class="empty">Araf Education details are available in Nahida account only.</p>';$('educationTotal').textContent='—';return}const m=$('educationMonth').value;const rows=transactions.filter(r=>isEducation(r)&&monthOf(r)===m);$('educationTotal').textContent=fmt(rows.reduce((s,r)=>s+Number(r.amount),0))+' '+currency();const groups={};rows.forEach(r=>groups[r.category]=(groups[r.category]||0)+Number(r.amount));$('educationBreakdown').innerHTML='';if(!Object.keys(groups).length)$('educationBreakdown').innerHTML='<p class="empty">এই মাসে শিক্ষা খরচের রেকর্ড নেই।</p>';Object.entries(groups).forEach(([k,v])=>{const p=document.createElement('p');p.className='record-notes';p.style.marginBottom='9px';p.textContent=k.replace('Araf Education — ','')+': '+fmt(v)+' '+currency();$('educationBreakdown').appendChild(p)})}
+function renderLoans(){if(!newRulesActive())return;const rows=transactions.filter(r=>r.transaction_type==='Loans');$('loanPageTotal').textContent=fmt(sum(rows,'Loans'))+' '+currency();renderList('loanRecords',rows)}
+function renderEducationReport(){
+ if(!newRulesActive())return;
+ if(!isNahida()){$('educationBreakdown').innerHTML='<p class="empty">Araf Education details are available in Nahida account only.</p>';$('educationTotal').textContent='—';return}
+ const m=$('educationMonth').value,rows=transactions.filter(r=>isEducation(r)&&monthOf(r)===m);
+ $('educationTotal').textContent=fmt(rows.reduce((s,r)=>s+Number(r.amount),0))+' '+currency();
+ const groups={};rows.forEach(r=>groups[r.category]=(groups[r.category]||0)+Number(r.amount));
+ $('educationBreakdown').innerHTML='';
+ if(!Object.keys(groups).length)$('educationBreakdown').innerHTML='<p class="empty">এই মাসে শিক্ষা খরচের রেকর্ড নেই।</p>';
+ Object.entries(groups).forEach(([k,v])=>{const p=document.createElement('p');p.className='record-notes';p.style.marginBottom='9px';p.textContent=k.replace('Araf Education — ','')+': '+fmt(v)+' '+currency();$('educationBreakdown').appendChild(p)});
+}
 $('educationMonth').addEventListener('change',renderEducationReport);
-async function checkAuth(){try{const {data:{session},error}=await supabaseClient.auth.getSession();if(error||!session){location.replace('login.html');return}currentUser=session.user;const {data:roleData,error:roleError}=await supabaseClient.from('user_roles').select('role').eq('user_id',currentUser.id).single();if(roleError||!roleData||!['admin','observer'].includes(roleData.role)){await supabaseClient.auth.signOut();location.replace('login.html');return}currentRole=roleData.role;document.body.dataset.role=currentRole;configureAccountLabels();applyTheme(currentUser.user_metadata?.dashboard_theme||'dark-green-gold');$('themeStatus').textContent='Your theme is saved to this account.';$('welcomeMessage').innerHTML=currentRole==='admin'?'Welcome back, <span>Hasan Alamin!</span>':'Welcome, <span>Nahida Sultana!</span>';const m=monthNow();['incomeMonth','dutyMonth','savingsMonth','educationMonth'].forEach(id=>$(id).value=m);refreshCategoryOptions();await loadTransactions();$('loadingScreen').style.display='none';$('dashboardContent').style.display='block';showPage('overview')}catch(e){console.error(e);alert('Dashboard load failed: '+e.message);$('loadingScreen').innerHTML='<p class="loading-text">ড্যাশবোর্ড লোড করা যায়নি। পেজ রিফ্রেশ কর।</p>'}}
+
+async function checkAuth(){
+ try{
+  const {data:{session},error}=await supabaseClient.auth.getSession();
+  if(error||!session){location.replace('login.html');return}
+  currentUser=session.user;
+  const {data:roleData,error:roleError}=await supabaseClient.from('user_roles').select('role').eq('user_id',currentUser.id).single();
+  if(roleError||!roleData||!['admin','observer'].includes(roleData.role)){await supabaseClient.auth.signOut();location.replace('login.html');return}
+  currentRole=roleData.role;document.body.dataset.role=currentRole;
+  applyTheme(currentUser.user_metadata?.dashboard_theme||'dark-green-gold');
+  $('themeStatus').textContent='Your theme is saved to this account.';
+  $('welcomeMessage').innerHTML=currentRole==='admin'?'Welcome back, <span>Hasan Alamin!</span>':'Welcome, <span>Nahida Sultana!</span>';
+  const m=monthNow();['incomeMonth','dutyMonth','savingsMonth','educationMonth','previousMonth'].forEach(id=>$(id).value=m);
+  configureYearMode();refreshCategoryOptions();await loadTransactions();
+  $('loadingScreen').style.display='none';$('dashboardContent').style.display='block';showPage('overview');
+ }catch(e){console.error(e);alert('Dashboard load failed: '+e.message);$('loadingScreen').innerHTML='<p class="loading-text">ড্যাশবোর্ড লোড করা যায়নি। পেজ রিফ্রেশ কর।</p>'}
+}
 $('logoutButton').addEventListener('click',async()=>{const {error}=await supabaseClient.auth.signOut();if(error){alert('Logout failed: '+error.message);return}location.replace('https://hasanalamin7.github.io/#home')});
 checkAuth();
 </script>
-</body></html>
+</body>
+</html>

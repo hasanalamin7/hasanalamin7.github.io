@@ -55,7 +55,7 @@ body[data-theme="black-blue"]{--background:#101820;--green:#38BDF8;--gold:#7DD3F
 <div class="form-card">
 <h3 class="section-title" id="formHeading">Add Transaction</h3>
 <form id="transactionForm">
-<div class="form-group"><label for="transactionType">Transaction Type</label><select id="transactionType" required><option value="">Select Type</option><option value="Income">Income</option><option value="Expense">Expense</option><option value="Savings" class="new-rule-option">Savings</option><option value="Loans" class="new-rule-option">Loans</option></select></div>
+<div class="form-group"><label for="transactionType">Transaction Type</label><select id="transactionType" required><option value="">Select Type</option><option value="Income">Income</option><option value="Expense">Expense</option><option value="Savings">Savings</option><option value="Loans">Loans</option></select></div>
 <div class="form-group"><label for="transactionAmount" id="amountLabel">Amount</label><input id="transactionAmount" type="number" min="0.01" step="0.01" required placeholder="Enter amount"></div>
 <div class="form-group"><label for="transactionCategory">Category</label><select id="transactionCategory" required><option value="">Select Category</option></select></div>
 <div class="form-group"><label for="transactionDate">Date</label><input id="transactionDate" type="date" required></div>
@@ -64,7 +64,7 @@ body[data-theme="black-blue"]{--background:#101820;--green:#38BDF8;--gold:#7DD3F
 <button class="cancel-button" type="button" id="cancelEdit" style="display:none">Cancel Edit</button>
 </form></div>
 <div class="filter-row" id="financeFilters">
-<button class="filter-button active" data-filter="All">All</button><button class="filter-button" data-filter="Income" id="incomeFilterButton">Income</button><button class="filter-button" data-filter="Expense">Expense</button><button class="filter-button new-rule-filter" data-filter="Savings">Savings</button><button class="filter-button new-rule-filter" data-filter="Loans">Loans</button>
+<button class="filter-button active" data-filter="All">All</button><button class="filter-button" data-filter="Income" id="incomeFilterButton">Income</button><button class="filter-button" data-filter="Expense">Expense</button><button class="filter-button" data-filter="Savings">Savings</button><button class="filter-button" data-filter="Loans">Loans</button>
 </div>
 <div id="financeRecords"></div>
 </section>
@@ -72,13 +72,13 @@ body[data-theme="black-blue"]{--background:#101820;--green:#38BDF8;--gold:#7DD3F
 <section id="savingsPage" class="page"><h3 class="section-title">Savings</h3><div class="month-card"><label for="savingsMonth">Select Month</label><input type="month" id="savingsMonth"><p class="month-result" id="monthlySavings">0.00</p></div><div id="savingsBreakdown" class="content-card"></div><h3 class="section-title" style="margin-top:18px">Savings Records</h3><div id="savingsRecords"></div></section>
 <section id="loansPage" class="page"><h3 class="section-title">Loans</h3><div class="content-card"><p class="hint">লোনের বাকি পরিমাণ কমাতে সংশ্লিষ্ট Loan Record-এর Edit ব্যবহার করে Amount আপডেট কর। Savings-এর প্রতিটি ক্যাটাগরিতে মাসের শেষ/সর্বশেষ Balance লিখবে; পুরোনো মাসের হিসাব আলাদা থাকবে।</p><p class="summary-value" id="loanPageTotal">0.00</p></div><div id="loanRecords"></div></section>
 <section id="reportsPage" class="page"><h3 class="section-title">Reports</h3><div class="month-card"><label for="educationMonth">Araf Education — Monthly</label><input type="month" id="educationMonth"><p class="month-result" id="educationTotal">0.00</p></div><div id="educationBreakdown" class="content-card"></div><div class="content-card"><p class="hint">Reports-এ হিসাব কেবল বর্তমান লগইন করা অ্যাকাউন্টের নিজস্ব রেকর্ড থেকে তৈরি হয়।</p></div></section>
-<section id="previousRecordsPage" class="page"><h3 class="section-title">Previous Records</h3><p class="page-note">১ জানুয়ারি ২০২৭-এর আগের সব রেকর্ড এখানে আলাদাভাবে দেখা যাবে। এই তালিকা থেকে রেকর্ড পরিবর্তন বা মুছে ফেলা যাবে না, যাতে পুরোনো হিসাব সুরক্ষিত থাকে।</p><div class="month-card"><label for="previousMonth">Filter by Month (Optional)</label><input type="month" id="previousMonth"></div><div class="filter-row" id="previousFilters"><button class="filter-button active" data-previous-filter="All">All</button><button class="filter-button" data-previous-filter="Income">Income</button><button class="filter-button" data-previous-filter="Expense">Expense</button></div><div id="previousRecordsList"></div></section>
+<section id="previousRecordsPage" class="page"><h3 class="section-title">Previous Records</h3><p class="page-note">১ জানুয়ারি ২০২৭-এর আগের সব রেকর্ড এখানে আলাদাভাবে দেখা যাবে। এই তালিকা থেকে রেকর্ড পরিবর্তন বা মুছে ফেলা যাবে না, যাতে পুরোনো হিসাব সুরক্ষিত থাকে।</p><div class="month-card"><label for="previousMonth">Filter by Month (Optional)</label><input type="month" id="previousMonth"></div><div class="filter-row" id="previousFilters"><button class="filter-button active" data-previous-filter="All">All</button><button class="filter-button" data-previous-filter="Income">Income</button><button class="filter-button" data-previous-filter="Expense">Expense</button><button class="filter-button" data-previous-filter="Savings">Savings</button><button class="filter-button" data-previous-filter="Loans">Loans</button></div><div id="previousRecordsList"></div></section>
 
 <nav class="side-menu" id="sideMenu">
 <button class="menu-item active" data-page="overview">Overview</button>
 <button class="menu-item" data-page="finance">Finance</button>
-<button class="menu-item new-rule-menu" data-page="savings">Savings</button>
-<button class="menu-item new-rule-menu" data-page="loans">Loans</button>
+<button class="menu-item" data-page="savings">Savings</button>
+<button class="menu-item" data-page="loans">Loans</button>
 <button class="menu-item new-rule-menu" data-page="reports">Reports</button>
 <button class="menu-item" data-page="previousRecords">Previous Records</button>
 <hr class="menu-divider"><button class="menu-item menu-logout" id="logoutButton">Logout</button>
@@ -121,13 +121,13 @@ function configureAccountLabels(){
 }
 function configureYearMode(){
  const active=newRulesActive();
- document.querySelectorAll('.new-rule-menu').forEach(b=>{b.disabled=!active;b.title=active?'':'১ জানুয়ারি ২০২৭ থেকে চালু হবে'});
- document.querySelectorAll('.new-rule-option,.new-rule-filter').forEach(el=>{el.hidden=!active});
- $('savingsSummaryCard').style.display=active?'':'none';
- $('loansSummaryCard').style.display=active?'':'none';
+ const reportsButton=document.querySelector('.new-rule-menu[data-page="reports"]');
+ if(reportsButton){reportsButton.disabled=!active;reportsButton.title=active?'':'১ জানুয়ারি ২০২৭ থেকে চালু হবে'}
+ $('savingsSummaryCard').style.display='';
+ $('loansSummaryCard').style.display='';
  $('financeHeading').textContent=active?'Finance — 2027 System':'Finance — Current System';
- $('financeModeNote').textContent=active?'২০২৭ সালের নতুন Finance নিয়ম চালু আছে।':'বর্তমান পুরোনো Finance নিয়ম চালু আছে। ২০২৭ সালের নতুন অপশন ১ জানুয়ারি ২০২৭ থেকে স্বয়ংক্রিয়ভাবে চালু হবে।';
- $('transactionDate').max=active?'': '2026-12-31';
+ $('financeModeNote').textContent=active?'সঞ্চয় ও ঋণ চালু আছে। ২০২৭ সালের নতুন Finance নিয়মও সক্রিয়।':'সঞ্চয় ও ঋণ এখন থেকেই চালু। Reports অপশন ১ জানুয়ারি ২০২৭ থেকে চালু হবে।';
+ $('transactionDate').max=active?'':'2026-12-31';
  $('transactionDate').min='';
  configureAccountLabels();
 }
@@ -140,8 +140,8 @@ function categoriesFor(type){
    const added=['Duty Expense — বাইকের তেল','Duty Expense — মবিল','Duty Expense — বাইকের কাজ','Duty Expense — মোবাইল বিল','Duty Expense — বাসা ভাড়া','Duty Expense — বাইক ইস্তিমারা বিল','Duty Expense — মাসিক খাওয়া'];
    return modern?[...old,...added]:old;
   }
-  if(modern&&type==='Savings')return ['iPay Wallet Balance','Personal Bank Balance'];
-  if(modern&&type==='Loans')return ['Personal Loan'];
+  if(type==='Savings')return ['iPay Wallet Balance','Personal Bank Balance'];
+  if(type==='Loans')return ['Personal Loan'];
  }else{
   if(type==='Income')return ['From Husband','Others'];
   if(type==='Expense'){
@@ -149,8 +149,8 @@ function categoriesFor(type){
    const added=['Araf','Anveer','Both','Medicine Bill','Araf Education — স্কুলের বেতন','Araf Education — শিক্ষা উপকরণ','Araf Education — যাতায়াত ভাড়া','Araf Education — স্কুলের টিফিন বিল'];
    return modern?[...old,...added]:old;
   }
-  if(modern&&type==='Savings')return ['Personal Savings','Islami Bank Balance','City Bank Balance'];
-  if(modern&&type==='Loans')return ['Loan'];
+  if(type==='Savings')return ['Personal Savings','Islami Bank Balance','City Bank Balance'];
+  if(type==='Loans')return ['Loan'];
  }
  return [];
 }
@@ -166,7 +166,7 @@ $('transactionType').addEventListener('change',()=>refreshCategoryOptions());
 
 function showPage(name){
  const target=$(name+'Page');if(!target)return;
- if(['savings','loans','reports'].includes(name)&&!newRulesActive()){toast('এই অপশন ১ জানুয়ারি ২০২৭ থেকে চালু হবে।');return}
+ if(name==='reports'&&!newRulesActive()){toast('Reports অপশন ১ জানুয়ারি ২০২৭ থেকে চালু হবে।');return}
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p===target));
  document.querySelectorAll('.menu-item[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
  document.body.classList.remove('menu-open');$('menuToggle').setAttribute('aria-expanded','false');window.scrollTo(0,0);
@@ -228,7 +228,6 @@ $('transactionForm').addEventListener('submit',async e=>{
  const type=$('transactionType').value,date=$('transactionDate').value,category=$('transactionCategory').value;
  if(!type||!category||!date)return;
  const modern=newRulesActive();
- if(!modern&&(type==='Savings'||type==='Loans')){alert('Savings ও Loans অপশন ১ জানুয়ারি ২০২৭ থেকে চালু হবে।');return}
  if(!modern&&date>=NEW_RULES_START){alert('২০২৭ সালের নতুন Finance নিয়ম ১ জানুয়ারি ২০২৭ থেকে চালু হবে।');return}
  if(modern&&date<NEW_RULES_START){alert('২০২৬ সালের আগের রেকর্ড Previous Records অপশনে দেখা যাবে। নতুন নিয়মে ১ জানুয়ারি ২০২৭ বা পরের তারিখ ব্যবহার কর।');return}
  if(editingId){
@@ -263,7 +262,7 @@ async function deleteTransaction(id){
  await loadTransactions();toast('রেকর্ড মুছে ফেলা হয়েছে।');
 }
 function updateOverview(){
- const inc=sum(transactions,'Income'),exp=sum(transactions,'Expense'),sav=newRulesActive()?savingsBalance(transactions):0,loan=newRulesActive()?sum(transactions,'Loans'):0;
+ const inc=sum(transactions,'Income'),exp=sum(transactions,'Expense'),sav=savingsBalance(transactions),loan=sum(transactions,'Loans');
  $('totalIncome').textContent=fmt(inc)+' '+currency();$('totalExpense').textContent=fmt(exp)+' '+currency();
  $('currentBalance').textContent=fmt(inc-exp-sav)+' '+currency();$('totalSavings').textContent=fmt(sav)+' '+currency();$('totalLoans').textContent=fmt(loan)+' '+currency();
  const im=$('incomeMonth').value,dm=$('dutyMonth').value;
@@ -274,7 +273,6 @@ function updateOverview(){
 }
 ['incomeMonth','dutyMonth'].forEach(id=>$(id).addEventListener('change',updateOverview));
 function renderSavings(){
- if(!newRulesActive())return;
  const m=$('savingsMonth').value,rows=transactions.filter(r=>r.transaction_type==='Savings'&&monthOf(r)===m),monthBalances=latestByCategory(rows);
  $('monthlySavings').textContent=fmt(monthBalances.reduce((s,r)=>s+Number(r.amount),0))+' '+currency();
  const groups={};monthBalances.forEach(r=>groups[r.category]=Number(r.amount));
@@ -284,7 +282,7 @@ function renderSavings(){
  renderList('savingsRecords',transactions.filter(r=>r.transaction_type==='Savings'));
 }
 $('savingsMonth').addEventListener('change',renderSavings);
-function renderLoans(){if(!newRulesActive())return;const rows=transactions.filter(r=>r.transaction_type==='Loans');$('loanPageTotal').textContent=fmt(sum(rows,'Loans'))+' '+currency();renderList('loanRecords',rows)}
+function renderLoans(){const rows=transactions.filter(r=>r.transaction_type==='Loans');$('loanPageTotal').textContent=fmt(sum(rows,'Loans'))+' '+currency();renderList('loanRecords',rows)}
 function renderEducationReport(){
  if(!newRulesActive())return;
  if(!isNahida()){$('educationBreakdown').innerHTML='<p class="empty">Araf Education details are available in Nahida account only.</p>';$('educationTotal').textContent='—';return}

@@ -116,13 +116,7 @@ button:hover{background:var(--button-hover)}
 <header class="header">
 <h2>HASAN ALAMIN</h2>
 <div class="header-actions">
-<button type="button" id="aiAssistantBtn" aria-label="HASAN ALAMIN AI খুলুন" title="HASAN ALAMIN AI" onclick="openAIDemo()">
-<svg viewBox="0 0 40 40" role="img" aria-label="AI message icon">
-<circle cx="20" cy="20" r="18" fill="none" stroke="var(--gold)" stroke-width="1.5"/>
-<path d="M10 12.5Q10 10 12.5 10H27.5Q30 10 30 12.5V23Q30 25.5 27.5 25.5H19L13 30V25.5H12.5Q10 25.5 10 23Z" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linejoin="round"/>
-<text x="20" y="21" text-anchor="middle" font-size="9" font-weight="700" fill="var(--gold)">AI</text>
-</svg>
-</button>
+
 <div id="themePicker" aria-label="Color theme selector">
 <button type="button" class="theme-dot" data-theme-choice="dark-green" style="background:#49A982" aria-label="Dark Green and Gold" title="Dark Green & Gold" aria-pressed="true"></button>
 <button type="button" class="theme-dot" data-theme-choice="lavender" style="background:#A78BFA" aria-label="Lavender and Purple" title="Lavender & Purple" aria-pressed="false"></button>
@@ -277,5 +271,5 @@ const SUPABASE_URL="https://rtevxoywkcvbprafkhxr.supabase.co";
 const SUPABASE_KEY="sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a";
 const supabaseClient=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 </script>
-</body>
+<button type="button" aria-label="HASAN ALAMIN AI" title="HASAN ALAMIN AI" onclick="openAIDemo()" style="position:fixed;right:18px;bottom:18px;width:64px;height:64px;border-radius:50%;border:2px solid #c9a227;padding:0;overflow:hidden;background:#06281e;box-shadow:0 6px 20px rgba(0,0,0,.45);z-index:999;cursor:pointer"><img src="data:image/webp;base64,UklGRnIEAABXRUJQVlA4IGYEAAAQFwCdASqAAIAAPpFInUqlpKKhpxko0LASCWUA1lE9/y4NWFCsbkZ6xLDrVa/GoSWX9d4xt+/1T7BI6pJgENWoqQJ4gJeL9e+phqK11uyv+/eXKF1ULFYUDP4ZBNNft9CMqMJHNMKUte49iEIYjzN7l+E47H2KCl5sv6jzRdhRFXhlqh0Xjhdy5DU8df1cqDZfPMDkkqaSmEOcLtbCesdyeVclqTP13AqeelRYG+rqOc2ckCune8qWqdzip0aKPDSgAP75vf8/J6IL/x7/hOByLZL+4hzWc1Ed1J4ZaPjn9OXjaMR9bqIsvqHrtpmXZ+LqPOOO8vfgGvlmY6KrgoxvdpqoLMPBEPVThNu2L+A1vDOTanxWAhzLV+8gOaV0ppP0PA8nklodHgr6fkPSqzPSAMCujfT4J7XtuzeL2FORf5GXC+60g1FOskmYAfrx8IMAwOx2Xw85krKuZ6AE7VCO+9q9GBCX1WmpXy0kIjXRq0wXQ9tvkqrxcAFuN/tJgRDhSyI/VWGHdoFd6ScdhProB2LPoRlKbe6TCxHJ2aMEPpfFMhNpQsh/0O+mJN4XHHob8+nOPhqB9Jem5tR1M9bqc/eqfbiFImnhBD6sBMz7Eek3ZdeEQWaKOd8dpHTCiIGB60ZmVRcjohmbLDERMQA6WOzKbI3tfMgzVQDKZhoBvO6KuREv2o01vuw8u3HslEN4FwI0F2CTaVCVeJKpFMXD3hNAkR9XxwABt3D9pkaImtNv5vGrFszrQ/S2zCvz9oweRWkL9YgBE4Rt6IxrBiIDNYXwmx3R9gDBzw+7Ne5PYvYIKz9OZa68oVuQA39fRYXpe7a44YT5pY5SlHYNHUMqI//LTbfJnHmHtgqiHjBWiPGLMo6Q3vW+2B7TPErzmcH9gFfFlXfs8DbYIdRmRzXqgKvMRDAw9c7LWhNb7G4IWaL5MpfIz6GM0JP5o19nUNx3Rm/WNDGVFnFJ+LkMgVTRA/A5VUgiNdsRqgIyYQ8qQeO2KY79EzXkO5LgOlgdQlo1Y+xTgl9qA/dLVR4XTN5GoDr6dsGiKCFf7N5V38S6evJLCd07GMFzxLQa5dmQ8+/MXuO5DsSGpO7fagKvNVpdmylA+HPEFIIiF4zJtWV48SlJQWs2W3EsiyNGEXA0z72xNbx6rai1IAEhn2B3fjmqeZuzutK3ptOn0JK5EuAp/1+DmqyrTwA6HTFnQxw4MslLCdQQihNgYXag5gTElRmQAcv22gdHyB+/c52bciZkxoqlsk/7yYMkBf4a1XrPEzMvAOO1EzMr93hpKtDWMsSyYfDSFhQYjdNeypoWGFKdVIBs/VUTrLranh2r7ZAZkXl4m2xXQHEfPZKHi7YdF2rRPm+Y6vFe3DrzatCAWb7ADymYb+MJ5GYXQMe3yjc7Uf5PrdAY/W4iFcN5Mwl/eqhf9XBpdUwJkzQT6FvriQZBSyRCw2QkttbR5uIenVeAiuclYo5fzUybuDuCSC+ALB3HY44QSAAA" alt="AIVYRA" style="width:100%;height:100%;object-fit:cover;display:block"></button></body>
 </html>

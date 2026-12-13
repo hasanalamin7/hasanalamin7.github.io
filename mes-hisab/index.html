@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>মাসিক মেসের হিসাব</title>
+<meta name="description" content="মাসিক মেসের হিসাব — মিল, বিল, পরিশোধ ও বকেয়া হিসাব">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#062e22;color:#f5f1e6;font-family:system-ui,'Noto Sans Bengali',sans-serif;padding:16px;max-width:560px;margin:0 auto}
+h1{color:#e8c766;font-size:clamp(30px,9vw,44px);text-align:center;font-weight:800;margin:10px 0 18px;white-space:nowrap}
+.card{background:#0a3d2c;border:1px solid #1d5c44;border-radius:18px;padding:16px;margin-bottom:14px}
+label{display:block;color:#b9d6c8;margin:10px 0 6px;font-size:15px}
+input,select,textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #2a6b50;background:#073324;color:#fff;font-size:17px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+button{cursor:pointer;border:0;border-radius:14px;padding:14px;font-size:17px;font-weight:700;width:100%}
+.save{background:#e8c766;color:#231a00;margin-top:12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.box{background:#0a3d2c;border:1px solid #1d5c44;border-radius:16px;padding:14px 6px;text-align:center}
+.box .t{color:#b9d6c8;font-size:15px;line-height:1.35}
+.box .n{font-size:34px;font-weight:800;margin-top:8px}
+.gold{color:#e8c766}.green{color:#5eeaa0}.red{color:#ff9d8a}
+.due{border:2px solid #e8c766}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.mealbtns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:6px}
+.mealbtns button{background:#073324;color:#9fc6b4;border:2px solid #2a6b50}
+.mealbtns button.on-lunch{background:#e8c766;color:#231a00;border-color:#e8c766}
+.mealbtns button.on-dinner{background:#2563eb;color:#fff;border-color:#2563eb}
+.mealbtns button.on-both{background:#7c3aed;color:#fff;border-color:#7c3aed}
+h2{font-size:24px;margin:6px 0 10px}
+.entry{display:flex;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid #1d5c44}
+.badge{border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
+.b-lunch{background:#e8c766;color:#231a00}.b-dinner{background:#2563eb;color:#fff}.b-both{background:#7c3aed;color:#fff}
+.del{background:none;color:#ff9d8a;width:auto;padding:4px;font-size:15px}
+.muted{color:#9fc6b4;font-size:14px}
+#msg{text-align:center;color:#5eeaa0;min-height:22px;margin:6px 0}
+</style>
+</head>
+<body>
+<h1>মাসিক মেসের হিসাব</h1>
+<div id="msg"></div>
+
+<div class="card">
+  <label>হোটেলের নাম</label>
+  <div class="row"><input id="hotelName" placeholder="হোটেলের নাম লিখুন"><button class="save" style="margin:0;flex:0 0 110px" onclick="saveSetting('hotel_name','hotelName')">সেভ করুন</button></div>
+  <label>নাম (যার হিসাব)</label>
+  <div class="row"><input id="name" placeholder="নাম লিখুন"><button class="save" style="margin:0;flex:0 0 110px" onclick="saveSetting('account_name','name')">সেভ করুন</button></div>
+</div>
+
+<div class="card"><div class="row">
+  <div><label>মাস</label><select id="month"></select></div>
+  <div><label>তারিখ</label><select id="day"></select></div>
+  <div><label>বছর</label><select id="year"></select></div>
+</div></div>
+
+<div class="grid3">
+  <div class="box"><div class="t">সর্বমোট<br>বিল</div><div class="n gold" id="totalBill">০</div></div>
+  <div class="box"><div class="t">পরিশোধিত<br>বিল</div><div class="n green" id="totalPaid">০</div></div>
+  <div class="box due"><div class="t">বকেয়া<br>বিল</div><div class="n red" id="due">০</div></div>
+</div>
+<div class="grid2">
+  <div class="box"><div class="n" id="totalMeals">০</div><div class="t">মোট মিল</div></div>
+  <div class="box"><div class="n" id="totalDays">০</div><div class="t">মোট দিন</div></div>
+  <div class="box"><div class="t">তারিখ</div><div style="font-weight:700;margin-top:6px" id="latestDate">—</div></div>
+  <div class="box"><div class="t">বার</div><div style="font-weight:700;margin-top:6px" id="latestWeekday">—</div></div>
+</div>
+
+<div class="card" style="margin-top:14px">
+  <h2>নতুন মিল লিখুন</h2>
+  <div class="muted" id="selDate"></div>
+  <label>খাবারের আইটেমের নাম</label>
+  <input id="item" placeholder="যেমন: ভাত ও লালশাক">
+  <label>কত মিল</label>
+  <input id="meals" type="number" min="1" value="1">
+  <div class="mealbtns">
+    <button id="btnLunch" onclick="setType('দুপুরের')">দুপুরের</button>
+    <button id="btnDinner" onclick="setType('রাতের')">রাতের</button>
+    <button id="btnBoth" onclick="setType('উভয়')">উভয়</button>
+  </div>
+  <label>বার</label>
+  <select id="weekday"></select>
+  <button class="save" onclick="addEntry()">সেভ করুন</button>
+</div>
+
+<div class="card">
+  <h2>বিল পরিশোধ করুন</h2>
+  <label>কত পরিশোধ করলেন</label>
+  <input id="payAmount" type="number" min="1" placeholder="পরিমাণ লিখুন">
+  <button class="save" onclick="addPayment()">সেভ করুন</button>
+</div>
+
+<div class="card">
+  <h2>খরচের আমলনামা</h2>
+  <div id="entries"><p class="muted">কোনো হিসাব নেই</p></div>
+  <div id="payments"></div>
+</div>
+
+<div class="card">
+  <label>নোট (অভিযোগ / মিসিং মিল থাকলে লিখুন)</label>
+  <textarea id="note" rows="3" placeholder="নোট লিখুন"></textarea>
+  <button class="save" onclick="saveSetting('note','note')">সেভ করুন</button>
+</div>
+
+<script>
+const SB_URL='https://rtevxoywkcvbprafkhxr.supabase.co';
+const SB_KEY='sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a';
+const PER_MEAL=6;
+const months=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+const weekdays=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+let mealType='দুপুরের', entries=[], payments=[], online=false;
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const $=id=>document.getElementById(id);
+function msg(t){$('msg').textContent=t;setTimeout(()=>$('msg').textContent='',3000)}
+async function sb(path,opt={}){
+  const r=await fetch(SB_URL+'/rest/v1/'+path,{...opt,headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=representation',...(opt.headers||{})}});
+  if(!r.ok)throw new Error(await r.text());
+  return r.status===204?null:r.json();
+}
+function local(k,v){if(v===undefined)return JSON.parse(localStorage.getItem('mes_'+k)||'null');localStorage.setItem('mes_'+k,JSON.stringify(v))}
+function selDateStr(){return $('year').value+'-'+String(+$('month').value+1).padStart(2,'0')+'-'+String($('day').value).padStart(2,'0')}
+function refreshSel(){const d=new Date(selDateStr()+'T00:00:00');$('selDate').textContent='তারিখ: '+bn(+$('day').value)+' '+months[$('month').value]+', '+bn($('year').value);$('weekday').value=weekdays[d.getDay()]}
+function setType(t){mealType=t;$('btnLunch').className=t==='দুপুরের'?'on-lunch':'';$('btnDinner').className=t==='রাতের'?'on-dinner':'';$('btnBoth').className=t==='উভয়'?'on-both':'';$('btnLunch').textContent=(t==='দুপুরের'?'✓ ':'')+'দুপুরের';$('btnDinner').textContent=(t==='রাতের'?'✓ ':'')+'রাতের';$('btnBoth').textContent=(t==='উভয়'?'✓ ':'')+'উভয়'}
+function render(){
+  const tm=entries.reduce((s,e)=>s+ +e.meals,0), total=tm*PER_MEAL, paid=payments.reduce((s,p)=>s+ +p.amount,0);
+  $('totalBill').textContent=bn(total);$('totalPaid').textContent=bn(paid);$('due').textContent=bn(total-paid);
+  $('totalMeals').textContent=bn(tm);$('totalDays').textContent=bn(new Set(entries.map(e=>e.date)).size);
+  const last=[...entries].sort((a,b)=>b.date.localeCompare(a.date))[0];
+  if(last){const d=new Date(last.date+'T00:00:00');$('latestDate').textContent=bn(d.getDate())+' '+months[d.getMonth()]+' '+bn(d.getFullYear());$('latestWeekday').textContent=last.weekday}
+  const badge=t=>t==='দুপুরের'?'b-lunch':t==='রাতের'?'b-dinner':'b-both';
+  $('entries').innerHTML=entries.length?[...entries].sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`<div class="entry"><div><b>${e.item||''}</b> <span class="badge ${badge(e.meal_type)}">${e.meal_type}</span><div class="muted">${bn(e.date)} · ${e.weekday} · ${bn(e.meals)} মিল</div></div><div><b>${bn(e.meals*PER_MEAL)}</b> <button class="del" onclick="delEntry('${e.id}')">মুছুন</button></div></div>`).join(''):'<p class="muted">কোনো হিসাব নেই</p>';
+  $('payments').innerHTML=payments.map(p=>`<div class="entry"><div>পরিশোধ<div class="muted">${bn(p.date)}</div></div><div><b class="green">${bn(p.amount)}</b> <button class="del" onclick="delPayment('${p.id}')">মুছুন</button></div></div>`).join('');
+}
+async function load(){
+  try{
+    entries=await sb('mes_entries?select=*&order=date.desc');payments=await sb('mes_payments?select=*&order=date.desc');
+    const s=await sb('mes_settings?select=*');online=true;
+    s.forEach(r=>{if(r.key==='hotel_name')$('hotelName').value=r.value;if(r.key==='account_name')$('name').value=r.value;if(r.key==='note')$('note').value=r.value});
+  }catch(e){online=false;entries=local('entries')||[];payments=local('payments')||[];const s=local('settings')||{};$('hotelName').value=s.hotel_name||'';$('name').value=s.account_name||'';$('note').value=s.note||''}
+  render();
+}
+async function saveSetting(k,id){
+  const v=$(id).value;
+  if(online){try{await sb('mes_settings',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify({key:k,value:v})})}catch(e){msg('সেভ হয়নি');return}}
+  else{const s=local('settings')||{};s[k]=v;local('settings',s)}
+  msg('সেভ হয়েছে');
+}
+async function addEntry(){
+  const e={date:selDateStr(),item:$('item').value.trim(),meals:+$('meals').value||1,meal_type:mealType,weekday:$('weekday').value};
+  if(online){try{const r=await sb('mes_entries',{method:'POST',body:JSON.stringify(e)});entries.unshift(r[0])}catch(err){msg('সেভ হয়নি');return}}
+  else{e.id=Date.now();entries.unshift(e);local('entries',entries)}
+  $('item').value='';render();msg('সেভ হয়েছে');
+}
+async function addPayment(){
+  const p={date:selDateStr(),amount:+$('payAmount').value||0};if(!p.amount)return;
+  if(online){try{const r=await sb('mes_payments',{method:'POST',body:JSON.stringify(p)});payments.unshift(r[0])}catch(e){msg('সেভ হয়নি');return}}
+  else{p.id=Date.now();payments.unshift(p);local('payments',payments)}
+  $('payAmount').value='';render();msg('সেভ হয়েছে');
+}
+async function delEntry(id){if(online)await sb('mes_entries?id=eq.'+id,{method:'DELETE'});entries=entries.filter(e=>String(e.id)!==String(id));if(!online)local('entries',entries);render()}
+async function delPayment(id){if(online)await sb('mes_payments?id=eq.'+id,{method:'DELETE'});payments=payments.filter(p=>String(p.id)!==String(id));if(!online)local('payments',payments);render()}
+// init dropdowns
+months.forEach((m,i)=>$('month').innerHTML+=`<option value="${i}">${m}</option>`);
+for(let i=1;i<=31;i++)$('day').innerHTML+=`<option value="${i}">${bn(i)}</option>`;
+for(let y=2024;y<=2030;y++)$('year').innerHTML+=`<option value="${y}">${bn(y)}</option>`;
+weekdays.forEach(w=>$('weekday').innerHTML+=`<option>${w}</option>`);
+const now=new Date();$('month').value=now.getMonth();$('day').value=now.getDate();$('year').value=now.getFullYear();
+['month','day','year'].forEach(id=>$(id).onchange=refreshSel);
+refreshSel();setType('দুপুরের');load();
+</script>
+</body>
+</html>

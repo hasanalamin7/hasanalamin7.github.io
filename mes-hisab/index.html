@@ -138,8 +138,20 @@ async function load(){
     localStorage.setItem('mes_names_cleared_v1','1');
   }
   $('hotelName').value='';$('name').value='';
+  // One-time cleanup: remove the default demo entry (2026-12-12, ভাত ও লালশাক,
+  // ১ মিল, রাতের) from this phone before any sync can re-upload it.
+  const isDefaultEntry=e=>{const it=(e.item||'').replace(/\s+/g,'');return e.date==='2026-12-12'&&(it==='ভাতওলালশাক'||it==='ভাত/লালশাক')&&+e.meals===1&&e.meal_type==='রাতের'};
+  const clearDefault=!localStorage.getItem('mes_default_entry_cleared_v1');
+  if(clearDefault){
+    local('entries',(local('entries')||[]).filter(e=>!isDefaultEntry(e)));
+    localStorage.setItem('mes_default_entry_cleared_v1','1');
+  }
   try{
     entries=await sb('mes_entries?select=*&order=date.desc');payments=await sb('mes_payments?select=*&order=date.desc');
+    if(clearDefault&&entries.some(isDefaultEntry)){
+      for(const e of entries.filter(isDefaultEntry))await sb('mes_entries?id=eq.'+e.id,{method:'DELETE'});
+      entries=entries.filter(e=>!isDefaultEntry(e));
+    }
     const s=await sb('mes_settings?select=*');online=true;
     // Preserve meals/payments saved on this phone before database access worked:
     // upload them once if the database is still empty (names are NOT uploaded).

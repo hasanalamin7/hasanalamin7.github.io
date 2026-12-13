@@ -25,3 +25,10 @@ alter table public.mes_settings enable row level security;
 create policy "mes_entries public" on public.mes_entries for all using (true) with check (true);
 create policy "mes_payments public" on public.mes_payments for all using (true) with check (true);
 create policy "mes_settings public" on public.mes_settings for all using (true) with check (true);
+-- Table privileges for the API roles (policies alone are not enough).
+grant select, insert, update, delete on public.mes_entries to anon, authenticated;
+grant select, insert, update, delete on public.mes_payments to anon, authenticated;
+grant select, insert, update, delete on public.mes_settings to anon, authenticated;
+grant usage, select on all sequences in schema public to anon, authenticated;
+-- No default names: hotel/person name boxes must start empty.
+delete from public.mes_settings where key in ('hotel_name','account_name');

@@ -42,9 +42,9 @@ h2{font-size:24px;margin:6px 0 10px}
 
 <div class="card">
   <label>হোটেলের নাম</label>
-  <div class="row"><input id="hotelName" placeholder="হোটেলের নাম লিখুন"><button class="save" style="margin:0;flex:0 0 110px" onclick="saveSetting('hotel_name','hotelName')">সেভ করুন</button></div>
+  <div class="row"><input id="hotelName" value="" autocomplete="off" placeholder="হোটেলের নাম লিখুন"><button class="save" style="margin:0;flex:0 0 110px" onclick="saveSetting('hotel_name','hotelName')">সেভ করুন</button></div>
   <label>নাম (যার হিসাব)</label>
-  <div class="row"><input id="name" placeholder="নাম লিখুন"><button class="save" style="margin:0;flex:0 0 110px" onclick="saveSetting('account_name','name')">সেভ করুন</button></div>
+  <div class="row"><input id="name" value="" autocomplete="off" placeholder="নাম লিখুন"><button class="save" style="margin:0;flex:0 0 110px" onclick="saveSetting('account_name','name')">সেভ করুন</button></div>
 </div>
 
 <div class="card"><div class="row">
@@ -131,9 +131,26 @@ function render(){
   $('payments').innerHTML=payments.map(p=>`<div class="entry"><div>পরিশোধ<div class="muted">${bn(p.date)}</div></div><div><b class="green">${bn(p.amount)}</b> <button class="del" onclick="delPayment('${p.id}')">মুছুন</button></div></div>`).join('');
 }
 async function load(){
+  // One-time cleanup: ignore any hotel/person name saved before this fix,
+  // so both boxes start empty with only their placeholders showing.
+  if(!localStorage.getItem('mes_names_cleared_v1')){
+    const old=local('settings')||{};delete old.hotel_name;delete old.account_name;local('settings',old);
+    localStorage.setItem('mes_names_cleared_v1','1');
+  }
+  $('hotelName').value='';$('name').value='';
   try{
     entries=await sb('mes_entries?select=*&order=date.desc');payments=await sb('mes_payments?select=*&order=date.desc');
     const s=await sb('mes_settings?select=*');online=true;
+    // Preserve meals/payments saved on this phone before database access worked:
+    // upload them once if the database is still empty (names are NOT uploaded).
+    if(!entries.length&&(local('entries')||[]).length){
+      const rows=local('entries').map(e=>({date:e.date,item:e.item||'',meals:e.meals,meal_type:e.meal_type,weekday:e.weekday||''}));
+      entries=await sb('mes_entries',{method:'POST',body:JSON.stringify(rows)});
+    }
+    if(!payments.length&&(local('payments')||[]).length){
+      const rows=local('payments').map(p=>({date:p.date,amount:p.amount}));
+      payments=await sb('mes_payments',{method:'POST',body:JSON.stringify(rows)});
+    }
     s.forEach(r=>{if(r.key==='hotel_name')$('hotelName').value=r.value;if(r.key==='account_name')$('name').value=r.value;if(r.key==='note')$('note').value=r.value});
   }catch(e){online=false;entries=local('entries')||[];payments=local('payments')||[];const s=local('settings')||{};$('hotelName').value=s.hotel_name||'';$('name').value=s.account_name||'';$('note').value=s.note||''}
   render();

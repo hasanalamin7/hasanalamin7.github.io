@@ -40,9 +40,23 @@ h2{font-size:24px;margin:6px 0 10px}
 details{margin-top:12px;border:1px solid #2a6b50;border-radius:12px;padding:10px 12px}
 summary{cursor:pointer;font-weight:700;color:#e8c766;font-size:17px}
 .hidden{display:none}
+#loginGate{max-width:420px;margin:8vh auto 0}
+#logoutBtn{background:none;color:#ff9d8a;border:1px solid #2a6b50;margin-bottom:14px;padding:10px}
 </style>
 </head>
 <body>
+<div id="loginGate" class="card hidden">
+  <h1 style="white-space:normal">মাসিক মেসের হিসাব</h1>
+  <p class="muted" style="text-align:center">লগইন করুন — ড্যাশবোর্ডের ইমেইল ও পাসওয়ার্ড দিন</p>
+  <label>ইমেইল</label>
+  <input id="loginEmail" type="email" autocomplete="username" placeholder="ইমেইল লিখুন">
+  <label>পাসওয়ার্ড</label>
+  <input id="loginPassword" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড লিখুন">
+  <button class="save" id="loginBtn" onclick="doLogin()">লগইন করুন</button>
+  <div id="loginMsg" style="text-align:center;color:#ff9d8a;min-height:22px;margin-top:10px"></div>
+</div>
+<div id="app" class="hidden">
+<button id="logoutBtn" onclick="doLogout()">লগআউট করুন</button>
 <h1 id="mainTitle">মাসিক মেসের হিসাব</h1>
 <div class="tabs"><button id="tabMes" class="active" onclick="showTab('mes')">মাসিক মেসের হিসাব</button><button id="tabDel" onclick="showTab('del')">ফুড ডেলিভারি হিসাব</button></div>
 <div id="msg"></div>
@@ -154,18 +168,21 @@ summary{cursor:pointer;font-weight:700;color:#e8c766;font-size:17px}
 </div>
 </div>
 
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SB_URL='https://rtevxoywkcvbprafkhxr.supabase.co';
 const SB_KEY='sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a';
 const PER_MEAL=6;
 const months=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
 const weekdays=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
-let mealType='', entries=[], payments=[], online=false;
+let mealType='', entries=[], payments=[], online=false, accessToken='';
+const supabaseClient=supabase.createClient(SB_URL,SB_KEY);
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const $=id=>document.getElementById(id);
 function msg(t){$('msg').textContent=t;setTimeout(()=>$('msg').textContent='',3000)}
 async function sb(path,opt={}){
-  const r=await fetch(SB_URL+'/rest/v1/'+path,{...opt,headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=representation',...(opt.headers||{})}});
+  const r=await fetch(SB_URL+'/rest/v1/'+path,{...opt,headers:{apikey:SB_KEY,Authorization:'Bearer '+(accessToken||SB_KEY),'Content-Type':'application/json',Prefer:'return=representation',...(opt.headers||{})}});
   if(!r.ok)throw new Error(await r.text());
   return r.status===204?null:r.json();
 }
@@ -239,7 +256,7 @@ for(let y=2024;y<=2030;y++)$('year').innerHTML+=`<option value="${y}">${bn(y)}</
 $('weekday').innerHTML='<option value="">বার বেছে নিন</option>';weekdays.forEach(w=>$('weekday').innerHTML+=`<option>${w}</option>`);
 const now=new Date();$('month').value=now.getMonth();$('day').value=now.getDate();$('year').value=now.getFullYear();
 ['month','day','year'].forEach(id=>$(id).onchange=refreshSel);
-refreshSel();setType('');load();
+refreshSel();setType('');
 // ---- Food delivery hisab (stored permanently in Supabase mes_settings JSON) ----
 let delData={rider:'',entries:[],salaries:{}};
 const dKey=()=>$('dYear').value+'-'+String(+$('dMonth').value+1).padStart(2,'0');
@@ -323,7 +340,34 @@ for(let y=2024;y<=2030;y++)$('dYear').innerHTML+=`<option value="${y}">${bn(y)}<
 $('dMonth').value=now.getMonth();$('dYear').value=now.getFullYear();
 $('dDate').value=now.toISOString().slice(0,10);
 ['dMonth','dYear'].forEach(id=>$(id).onchange=()=>{renderDel();loadSheet()});
-loadDel();
+
+// ---- Login gate (existing dashboard Supabase account) ----
+async function checkLogin(){
+  try{
+    const {data:{session}}=await supabaseClient.auth.getSession();
+    if(!session){$('loginGate').classList.remove('hidden');return}
+    const {data:roleData,error}=await supabaseClient.from('user_roles').select('role').eq('user_id',session.user.id).single();
+    if(error||!roleData||!['admin','observer'].includes(roleData.role)){
+      await supabaseClient.auth.signOut();$('loginGate').classList.remove('hidden');
+      $('loginMsg').textContent='এই অ্যাকাউন্টের অনুমতি নেই';return;
+    }
+    accessToken=session.access_token;
+    $('loginGate').classList.add('hidden');$('app').classList.remove('hidden');
+    load();loadDel();
+  }catch(e){$('loginGate').classList.remove('hidden')}
+}
+async function doLogin(){
+  const email=$('loginEmail').value.trim(),password=$('loginPassword').value;
+  if(!email||!password){$('loginMsg').textContent='ইমেইল ও পাসওয়ার্ড লিখুন';return}
+  $('loginBtn').disabled=true;$('loginMsg').textContent='';
+  const {error}=await supabaseClient.auth.signInWithPassword({email,password});
+  $('loginBtn').disabled=false;
+  if(error){$('loginMsg').textContent='লগইন হয়নি, আবার চেষ্টা করুন';return}
+  checkLogin();
+}
+async function doLogout(){await supabaseClient.auth.signOut();location.reload()}
+$('loginPassword').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
+checkLogin();
 
 </script>
 </body>

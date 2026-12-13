@@ -71,7 +71,7 @@ h2{font-size:24px;margin:6px 0 10px}
   <label>খাবারের আইটেমের নাম</label>
   <input id="item" placeholder="যেমন: ভাত ও লালশাক">
   <label>কত মিল</label>
-  <input id="meals" type="number" min="1" value="1">
+  <input id="meals" type="number" min="1" value="" placeholder="কত মিল লিখুন">
   <div class="mealbtns">
     <button id="btnLunch" onclick="setType('দুপুরের')">দুপুরের</button>
     <button id="btnDinner" onclick="setType('রাতের')">রাতের</button>
@@ -107,7 +107,7 @@ const SB_KEY='sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a';
 const PER_MEAL=6;
 const months=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
 const weekdays=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
-let mealType='দুপুরের', entries=[], payments=[], online=false;
+let mealType='', entries=[], payments=[], online=false;
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const $=id=>document.getElementById(id);
 function msg(t){$('msg').textContent=t;setTimeout(()=>$('msg').textContent='',3000)}
@@ -118,7 +118,7 @@ async function sb(path,opt={}){
 }
 function local(k,v){if(v===undefined)return JSON.parse(localStorage.getItem('mes_'+k)||'null');localStorage.setItem('mes_'+k,JSON.stringify(v))}
 function selDateStr(){return $('year').value+'-'+String(+$('month').value+1).padStart(2,'0')+'-'+String($('day').value).padStart(2,'0')}
-function refreshSel(){const d=new Date(selDateStr()+'T00:00:00');$('selDate').textContent='তারিখ: '+bn(+$('day').value)+' '+months[$('month').value]+', '+bn($('year').value);$('weekday').value=weekdays[d.getDay()]}
+function refreshSel(){const d=new Date(selDateStr()+'T00:00:00');$('selDate').textContent='তারিখ: '+bn(+$('day').value)+' '+months[$('month').value]+', '+bn($('year').value);}
 function setType(t){mealType=t;$('btnLunch').className=t==='দুপুরের'?'on-lunch':'';$('btnDinner').className=t==='রাতের'?'on-dinner':'';$('btnBoth').className=t==='উভয়'?'on-both':'';$('btnLunch').textContent=(t==='দুপুরের'?'✓ ':'')+'দুপুরের';$('btnDinner').textContent=(t==='রাতের'?'✓ ':'')+'রাতের';$('btnBoth').textContent=(t==='উভয়'?'✓ ':'')+'উভয়'}
 function render(){
   const tm=entries.reduce((s,e)=>s+ +e.meals,0), total=tm*PER_MEAL, paid=payments.reduce((s,p)=>s+ +p.amount,0);
@@ -138,20 +138,8 @@ async function load(){
     localStorage.setItem('mes_names_cleared_v1','1');
   }
   $('hotelName').value='';$('name').value='';
-  // One-time cleanup: remove the default demo entry (2026-12-12, ভাত ও লালশাক,
-  // ১ মিল, রাতের) from this phone before any sync can re-upload it.
-  const isDefaultEntry=e=>{const it=(e.item||'').replace(/\s+/g,'');return e.date==='2026-12-12'&&(it==='ভাতওলালশাক'||it==='ভাত/লালশাক')&&+e.meals===1&&e.meal_type==='রাতের'};
-  const clearDefault=!localStorage.getItem('mes_default_entry_cleared_v1');
-  if(clearDefault){
-    local('entries',(local('entries')||[]).filter(e=>!isDefaultEntry(e)));
-    localStorage.setItem('mes_default_entry_cleared_v1','1');
-  }
   try{
     entries=await sb('mes_entries?select=*&order=date.desc');payments=await sb('mes_payments?select=*&order=date.desc');
-    if(clearDefault&&entries.some(isDefaultEntry)){
-      for(const e of entries.filter(isDefaultEntry))await sb('mes_entries?id=eq.'+e.id,{method:'DELETE'});
-      entries=entries.filter(e=>!isDefaultEntry(e));
-    }
     const s=await sb('mes_settings?select=*');online=true;
     // Preserve meals/payments saved on this phone before database access worked:
     // upload them once if the database is still empty (names are NOT uploaded).
@@ -174,10 +162,14 @@ async function saveSetting(k,id){
   msg('সেভ হয়েছে');
 }
 async function addEntry(){
-  const e={date:selDateStr(),item:$('item').value.trim(),meals:+$('meals').value||1,meal_type:mealType,weekday:$('weekday').value};
+  if(!$('item').value.trim()){msg('খাবারের আইটেমের নাম লিখুন');return}
+  if(!(+$('meals').value>=1)){msg('কত মিল লিখুন');return}
+  if(!mealType){msg('দুপুরের / রাতের / উভয় বেছে নিন');return}
+  if(!$('weekday').value){msg('বার বেছে নিন');return}
+  const e={date:selDateStr(),item:$('item').value.trim(),meals:+$('meals').value,meal_type:mealType,weekday:$('weekday').value};
   if(online){try{const r=await sb('mes_entries',{method:'POST',body:JSON.stringify(e)});entries.unshift(r[0])}catch(err){msg('সেভ হয়নি');return}}
   else{e.id=Date.now();entries.unshift(e);local('entries',entries)}
-  $('item').value='';render();msg('সেভ হয়েছে');
+  $('item').value='';$('meals').value='';$('weekday').value='';setType('');render();msg('সেভ হয়েছে');
 }
 async function addPayment(){
   const p={date:selDateStr(),amount:+$('payAmount').value||0};if(!p.amount)return;
@@ -191,10 +183,10 @@ async function delPayment(id){if(online)await sb('mes_payments?id=eq.'+id,{metho
 months.forEach((m,i)=>$('month').innerHTML+=`<option value="${i}">${m}</option>`);
 for(let i=1;i<=31;i++)$('day').innerHTML+=`<option value="${i}">${bn(i)}</option>`;
 for(let y=2024;y<=2030;y++)$('year').innerHTML+=`<option value="${y}">${bn(y)}</option>`;
-weekdays.forEach(w=>$('weekday').innerHTML+=`<option>${w}</option>`);
+$('weekday').innerHTML='<option value="">বার বেছে নিন</option>';weekdays.forEach(w=>$('weekday').innerHTML+=`<option>${w}</option>`);
 const now=new Date();$('month').value=now.getMonth();$('day').value=now.getDate();$('year').value=now.getFullYear();
 ['month','day','year'].forEach(id=>$(id).onchange=refreshSel);
-refreshSel();setType('দুপুরের');load();
+refreshSel();setType('');load();
 </script>
 </body>
 </html>

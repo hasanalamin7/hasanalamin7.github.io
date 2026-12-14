@@ -49,11 +49,17 @@ summary{cursor:pointer;font-weight:700;color:#e8c766;font-size:17px}
 .login-card input::placeholder{color:#8a9791}
 .login-card #loginBtn{background:#55b58e;color:#07120f;border-radius:12px;padding:18px;font-size:21px;font-family:system-ui,sans-serif}
 .forgot{display:inline-block;margin-top:28px;color:#55b58e;font-size:18px;text-decoration:none;font-family:system-ui,sans-serif;cursor:pointer;background:none;width:auto;padding:0;font-weight:400}
+#authLoading{position:fixed;inset:0;z-index:60;background:#07120f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;text-align:center}
+#authLoading.hidden{display:none}
+#authLoading .brand{color:#55b58e;font-size:30px;font-weight:800;letter-spacing:.5px;font-family:system-ui,sans-serif}
+.spinner{width:42px;height:42px;border-radius:50%;border:4px solid #294a40;border-top-color:#55b58e;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 #logoutBtn{background:none;color:#ff9d8a;border:1px solid #2a6b50;margin-bottom:14px;padding:10px}
 </style>
 </head>
 <body>
-<div id="loginGate">
+<div id="authLoading"><div class="brand">HASAN ALAMIN</div><div class="spinner"></div></div>
+<div id="loginGate" class="hidden">
   <div class="login-card">
   <h1>HASAN ALAMIN</h1>
   <p class="login-sub">Personal Dashboard Login</p>
@@ -186,7 +192,7 @@ const PER_MEAL=6;
 const months=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
 const weekdays=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
 let mealType='', entries=[], payments=[], online=false, accessToken='';
-const supabaseClient=supabase.createClient(SB_URL,SB_KEY);
+const supabaseClient=(typeof supabase!=='undefined')?supabase.createClient(SB_URL,SB_KEY):null;
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const $=id=>document.getElementById(id);
 function msg(t){$('msg').textContent=t;setTimeout(()=>$('msg').textContent='',3000)}
@@ -271,7 +277,7 @@ let delData={rider:'',entries:[],salaries:{}};
 const dKey=()=>$('dYear').value+'-'+String(+$('dMonth').value+1).padStart(2,'0');
 const num=id=>+$(id).value||0;
 function showTab(t){
-  try{sessionStorage.setItem('personal_dashboard_tab',t)}catch(e){}
+  try{localStorage.setItem('personal_dashboard_tab',t);sessionStorage.setItem('personal_dashboard_tab',t)}catch(e){}
   try{history.replaceState(null,'',t==='del'?'#delivery':'#mes')}catch(e){}
   $('mesSection').classList.toggle('hidden',t!=='mes');
   $('delSection').classList.toggle('hidden',t!=='del');
@@ -358,6 +364,7 @@ $('dDate').value=now.toISOString().slice(0,10);
 function clearUnsavedInputs(){
   ['item','meals','payAmount','dHours','dOrders','dTipOnline','dTipDirect','dFineFood','dFineTraffic','dPetrol','dMobil','dOilFilter','dSheet','loginPassword'].forEach(id=>{const el=$(id);if(el)el.value=''});
   $('weekday').value='';setType('');dPreview();
+  document.querySelectorAll('details').forEach(d=>d.open=false);
   const n=new Date();$('month').value=n.getMonth();$('day').value=n.getDate();$('year').value=n.getFullYear();
   $('dMonth').value=n.getMonth();$('dYear').value=n.getFullYear();$('dDate').value=n.toISOString().slice(0,10);
   refreshSel();
@@ -373,34 +380,52 @@ function clearDisplayedData(){
 }
 function restoreTab(){
   let t='mes';
-  try{t=location.hash==='#delivery'?'del':location.hash==='#mes'?'mes':(sessionStorage.getItem('personal_dashboard_tab')||'mes')}catch(e){}
+  try{t=location.hash==='#delivery'?'del':location.hash==='#mes'?'mes':(localStorage.getItem('personal_dashboard_tab')||sessionStorage.getItem('personal_dashboard_tab')||'mes')}catch(e){}
   showTab(t==='del'?'del':'mes');
 }
 restoreTab();clearUnsavedInputs();
-window.addEventListener('load',clearUnsavedInputs);
+// Browser may restore typed form values AFTER our first clear; clear again
+// after load/pageshow, and wipe unsaved values on pagehide so there is
+// nothing for the browser to restore on refresh.
+const clearIfNotTyping=()=>{const a=document.activeElement;if(!a||!['INPUT','TEXTAREA','SELECT'].includes(a.tagName))clearUnsavedInputs()};
+window.addEventListener('load',()=>{clearUnsavedInputs();setTimeout(clearIfNotTyping,50);setTimeout(clearIfNotTyping,300)});
+window.addEventListener('pagehide',clearUnsavedInputs);
+window.addEventListener('hashchange',restoreTab);
 window.addEventListener('pageshow',e=>{
   clearUnsavedInputs();restoreTab();
-  if(e.persisted){ // restored from back/forward cache: hide data, re-verify login
-    $('app').classList.add('hidden');$('loginGate').classList.remove('hidden');
+  setTimeout(clearIfNotTyping,50);
+  if(e.persisted){ // restored from back/forward cache: hide data, re-verify login (loading, not login form)
+    $('app').classList.add('hidden');$('loginGate').classList.add('hidden');$('authLoading').classList.remove('hidden');
     clearDisplayedData();checkLogin();
   }
 });
 
 // ---- Login gate (existing dashboard Supabase account) ----
+function showLoading(){$('app').classList.add('hidden');$('loginGate').classList.add('hidden');$('authLoading').classList.remove('hidden')}
+function showLogin(msg){$('app').classList.add('hidden');$('authLoading').classList.add('hidden');$('loginGate').classList.remove('hidden');if(msg)$('loginMsg').textContent=msg}
 async function checkLogin(){
-  $('app').classList.add('hidden');$('loginGate').classList.remove('hidden');
+  // Loading state first: never flash the login form while a saved
+  // session is being verified, and never show saved data before auth.
+  showLoading();
   try{
-    const {data:{session}}=await supabaseClient.auth.getSession();
-    if(!session){$('loginGate').classList.remove('hidden');return}
-    const {data:roleData,error}=await supabaseClient.from('user_roles').select('role').eq('user_id',session.user.id).single();
+    if(typeof supabaseClient==='undefined'||!supabaseClient){showLogin('Login failed, try again');return}
+    const timeout=new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),12000));
+    const {data:{session}}=await Promise.race([supabaseClient.auth.getSession(),timeout]);
+    if(!session){showLogin();return}
+    const {data:roleData,error}=await Promise.race([supabaseClient.from('user_roles').select('role').eq('user_id',session.user.id).single(),timeout]);
     if(error||!roleData||!['admin','observer'].includes(roleData.role)){
-      await supabaseClient.auth.signOut();$('loginGate').classList.remove('hidden');
-      $('loginMsg').textContent='This account has no access';return;
+      await supabaseClient.auth.signOut();
+      showLogin('This account has no access');return;
     }
     accessToken=session.access_token;
-    $('loginGate').classList.add('hidden');$('app').classList.remove('hidden');
-    load();loadDel();
-  }catch(e){$('loginGate').classList.remove('hidden')}
+    // Load saved data while still behind the loading screen, then wipe
+    // any browser-restored typed values, restore the saved tab, and
+    // only then reveal the dashboard.
+    await Promise.allSettled([load(),loadDel()]);
+    clearUnsavedInputs();restoreTab();
+    $('authLoading').classList.add('hidden');$('loginGate').classList.add('hidden');$('app').classList.remove('hidden');
+    setTimeout(clearIfNotTyping,50);
+  }catch(e){showLogin()}
 }
 async function doLogin(){
   const email=$('loginEmail').value.trim(),password=$('loginPassword').value;
@@ -418,7 +443,7 @@ async function doForgot(){
   $('loginMsg').style.color=error?'#ff9d8a':'#5eeaa0';
   $('loginMsg').textContent=error?'Could not send reset email':'Reset email sent';
 }
-async function doLogout(){$('app').classList.add('hidden');$('loginGate').classList.remove('hidden');clearDisplayedData();try{sessionStorage.removeItem('personal_dashboard_tab')}catch(e){}await supabaseClient.auth.signOut();location.replace(location.pathname)}
+async function doLogout(){clearDisplayedData();showLogin();try{await supabaseClient.auth.signOut()}catch(e){}}
 $('loginPassword').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
 checkLogin();
 

@@ -53,7 +53,7 @@ summary{cursor:pointer;font-weight:700;color:#e8c766;font-size:17px}
 </style>
 </head>
 <body>
-<div id="loginGate" class="hidden">
+<div id="loginGate">
   <div class="login-card">
   <h1>HASAN ALAMIN</h1>
   <p class="login-sub">Personal Dashboard Login</p>
@@ -79,9 +79,9 @@ summary{cursor:pointer;font-weight:700;color:#e8c766;font-size:17px}
 </div>
 
 <div class="card"><div class="row">
-  <div><label>মাস</label><select id="month"></select></div>
-  <div><label>তারিখ</label><select id="day"></select></div>
-  <div><label>বছর</label><select id="year"></select></div>
+  <div><label>মাস</label><select id="month" autocomplete="off"></select></div>
+  <div><label>তারিখ</label><select id="day" autocomplete="off"></select></div>
+  <div><label>বছর</label><select id="year" autocomplete="off"></select></div>
 </div></div>
 
 <div class="grid3">
@@ -100,23 +100,23 @@ summary{cursor:pointer;font-weight:700;color:#e8c766;font-size:17px}
   <h2>নতুন মিল লিখুন</h2>
   <div class="muted" id="selDate"></div>
   <label>খাবারের আইটেমের নাম</label>
-  <input id="item" placeholder="যেমন: ভাত ও লালশাক">
+  <input id="item" placeholder="যেমন: ভাত ও লালশাক" autocomplete="off">
   <label>কত মিল</label>
-  <input id="meals" type="number" min="1" value="" placeholder="কত মিল লিখুন">
+  <input id="meals" type="number" min="1" value="" placeholder="কত মিল লিখুন" autocomplete="off">
   <div class="mealbtns">
     <button id="btnLunch" onclick="setType('দুপুরের')">দুপুরের</button>
     <button id="btnDinner" onclick="setType('রাতের')">রাতের</button>
     <button id="btnBoth" onclick="setType('উভয়')">উভয়</button>
   </div>
   <label>বার</label>
-  <select id="weekday"></select>
+  <select id="weekday" autocomplete="off"></select>
   <button class="save" onclick="addEntry()">সেভ করুন</button>
 </div>
 
 <div class="card">
   <h2>বিল পরিশোধ করুন</h2>
   <label>কত পরিশোধ করলেন</label>
-  <input id="payAmount" type="number" min="1" placeholder="পরিমাণ লিখুন">
+  <input id="payAmount" type="number" min="1" placeholder="পরিমাণ লিখুন" autocomplete="off">
   <button class="save" onclick="addPayment()">সেভ করুন</button>
 </div>
 
@@ -128,7 +128,7 @@ summary{cursor:pointer;font-weight:700;color:#e8c766;font-size:17px}
 
 <div class="card">
   <label>নোট (অভিযোগ / মিসিং মিল থাকলে লিখুন)</label>
-  <textarea id="note" rows="3" placeholder="নোট লিখুন"></textarea>
+  <textarea id="note" rows="3" placeholder="নোট লিখুন" autocomplete="off"></textarea>
   <button class="save" onclick="saveSetting('note','note')">সেভ করুন</button>
 </div>
 
@@ -136,8 +136,8 @@ summary{cursor:pointer;font-weight:700;color:#e8c766;font-size:17px}
 <div id="delSection" class="hidden">
 <div class="card">
 <label>ডেলিভারি ম্যানের নাম</label>
-<div class="row"><input id="riderName" placeholder="নাম লিখুন"><button class="save" style="margin:0;flex:0 0 110px" onclick="saveRider()">সেভ করুন</button></div>
-<div class="row"><div><label>মাস</label><select id="dMonth"></select></div><div><label>বছর</label><select id="dYear"></select></div></div>
+<div class="row"><input id="riderName" placeholder="নাম লিখুন" autocomplete="off"><button class="save" style="margin:0;flex:0 0 110px" onclick="saveRider()">সেভ করুন</button></div>
+<div class="row"><div><label>মাস</label><select id="dMonth" autocomplete="off"></select></div><div><label>বছর</label><select id="dYear" autocomplete="off"></select></div></div>
 </div>
 <div class="grid2" style="margin-top:0">
 <div class="box"><div class="t">টোটাল বিল</div><div class="n red" id="dTotalBill">০</div></div>
@@ -149,30 +149,30 @@ summary{cursor:pointer;font-weight:700;color:#e8c766;font-size:17px}
 </div>
 <div class="card" style="margin-top:14px">
 <h2>প্রতিদিনের হিসাব লিখুন</h2>
-<label>তারিখ</label><input id="dDate" type="date">
-<div class="row"><div><label>ডিউটি ঘণ্টা</label><input id="dHours" type="number" step="0.5" min="0" placeholder="ঘণ্টা লিখুন"></div>
-<div><label>অর্ডার সংখ্যা</label><input id="dOrders" type="number" min="0" placeholder="অর্ডার লিখুন" oninput="dPreview()"></div></div>
+<label>তারিখ</label><input id="dDate" type="date" autocomplete="off">
+<div class="row"><div><label>ডিউটি ঘণ্টা</label><input id="dHours" type="number" step="0.5" min="0" placeholder="ঘণ্টা লিখুন" autocomplete="off"></div>
+<div><label>অর্ডার সংখ্যা</label><input id="dOrders" type="number" min="0" placeholder="অর্ডার লিখুন" oninput="dPreview()" autocomplete="off"></div></div>
 <div class="muted" id="dIncomePreview" style="margin-top:8px">অর্ডার আয়: ০ (প্রতি অর্ডার ৭.৫ রিয়াল)</div>
 <details><summary>টিপস ▾</summary>
-<label>অনলাইন টিপস</label><input id="dTipOnline" type="number" min="0" placeholder="পরিমাণ লিখুন" oninput="dPreview()">
-<label>সরাসরি টিপস</label><input id="dTipDirect" type="number" min="0" placeholder="পরিমাণ লিখুন" oninput="dPreview()"></details>
+<label>অনলাইন টিপস</label><input id="dTipOnline" type="number" min="0" placeholder="পরিমাণ লিখুন" oninput="dPreview()" autocomplete="off">
+<label>সরাসরি টিপস</label><input id="dTipDirect" type="number" min="0" placeholder="পরিমাণ লিখুন" oninput="dPreview()" autocomplete="off"></details>
 <details><summary>জরিমানা ▾</summary>
-<label>ফুড ডেলিভারি জরিমানা</label><input id="dFineFood" type="number" min="0" placeholder="পরিমাণ লিখুন">
-<label>ট্রাফিক জরিমানা</label><input id="dFineTraffic" type="number" min="0" placeholder="পরিমাণ লিখুন"></details>
+<label>ফুড ডেলিভারি জরিমানা</label><input id="dFineFood" type="number" min="0" placeholder="পরিমাণ লিখুন" autocomplete="off">
+<label>ট্রাফিক জরিমানা</label><input id="dFineTraffic" type="number" min="0" placeholder="পরিমাণ লিখুন" autocomplete="off"></details>
 <details><summary>বিল ▾</summary>
-<label>পেট্রোল বিল</label><input id="dPetrol" type="number" min="0" placeholder="পরিমাণ লিখুন">
-<label>মবিল বিল</label><input id="dMobil" type="number" min="0" placeholder="পরিমাণ লিখুন">
-<label>ওয়েল ফিল্টার বিল</label><input id="dOilFilter" type="number" min="0" placeholder="পরিমাণ লিখুন"></details>
+<label>পেট্রোল বিল</label><input id="dPetrol" type="number" min="0" placeholder="পরিমাণ লিখুন" autocomplete="off">
+<label>মবিল বিল</label><input id="dMobil" type="number" min="0" placeholder="পরিমাণ লিখুন" autocomplete="off">
+<label>ওয়েল ফিল্টার বিল</label><input id="dOilFilter" type="number" min="0" placeholder="পরিমাণ লিখুন" autocomplete="off"></details>
 <button class="save" onclick="addDelivery()">সেভ করুন</button>
 </div>
 <div class="card"><h2>হিসাবের তালিকা</h2><div id="dEntries"><p class="muted">কোনো হিসাব নেই</p></div></div>
 <div class="card">
 <h2>মাস শেষে বেতন</h2>
-<label>প্রাপ্ত বেতন</label><input id="dSalary" type="number" min="0" placeholder="বেতন লিখুন">
+<label>প্রাপ্ত বেতন</label><input id="dSalary" type="number" min="0" placeholder="বেতন লিখুন" autocomplete="off">
 <div class="muted" id="dSalaryDiff" style="margin-top:8px"></div>
 <button class="save" onclick="saveSalary()">বেতন সেভ করুন</button>
 <label>বেতনের শিট আপলোড করুন (ছবি/PDF, ছোট ফাইল)</label>
-<input id="dSheet" type="file" accept="image/*,application/pdf" onchange="uploadSheet(this)">
+<input id="dSheet" type="file" accept="image/*,application/pdf" onchange="uploadSheet(this)" autocomplete="off">
 <div id="dSheetView" style="margin-top:10px"></div>
 </div>
 </div>
@@ -271,6 +271,8 @@ let delData={rider:'',entries:[],salaries:{}};
 const dKey=()=>$('dYear').value+'-'+String(+$('dMonth').value+1).padStart(2,'0');
 const num=id=>+$(id).value||0;
 function showTab(t){
+  try{sessionStorage.setItem('personal_dashboard_tab',t)}catch(e){}
+  try{history.replaceState(null,'',t==='del'?'#delivery':'#mes')}catch(e){}
   $('mesSection').classList.toggle('hidden',t!=='mes');
   $('delSection').classList.toggle('hidden',t!=='del');
   $('tabMes').classList.toggle('active',t==='mes');
@@ -350,8 +352,43 @@ $('dMonth').value=now.getMonth();$('dYear').value=now.getFullYear();
 $('dDate').value=now.toISOString().slice(0,10);
 ['dMonth','dYear'].forEach(id=>$(id).onchange=()=>{renderDel();loadSheet()});
 
+
+// ---- Privacy on refresh / back-forward cache / logout ----
+// Saved records stay in Supabase; only on-screen typed/displayed info is cleared.
+function clearUnsavedInputs(){
+  ['item','meals','payAmount','dHours','dOrders','dTipOnline','dTipDirect','dFineFood','dFineTraffic','dPetrol','dMobil','dOilFilter','dSheet','loginPassword'].forEach(id=>{const el=$(id);if(el)el.value=''});
+  $('weekday').value='';setType('');dPreview();
+  const n=new Date();$('month').value=n.getMonth();$('day').value=n.getDate();$('year').value=n.getFullYear();
+  $('dMonth').value=n.getMonth();$('dYear').value=n.getFullYear();$('dDate').value=n.toISOString().slice(0,10);
+  refreshSel();
+}
+function clearDisplayedData(){
+  clearUnsavedInputs();
+  ['hotelName','name','note','riderName','dSalary'].forEach(id=>{const el=$(id);if(el)el.value=''});
+  entries=[];payments=[];delData={rider:'',entries:[],salaries:{}};accessToken='';
+  $('entries').innerHTML='<p class="muted">কোনো হিসাব নেই</p>';$('payments').innerHTML='';
+  $('dEntries').innerHTML='<p class="muted">কোনো হিসাব নেই</p>';$('dSheetView').innerHTML='';$('dSalaryDiff').textContent='';
+  ['totalBill','totalPaid','due','totalMeals','totalDays','dTotalBill','dTotalOrders','dTotalDays','dTotalHours','dTotalIncome','dNet'].forEach(id=>$(id).textContent='০');
+  $('latestDate').textContent='—';$('latestWeekday').textContent='—';$('msg').textContent='';
+}
+function restoreTab(){
+  let t='mes';
+  try{t=location.hash==='#delivery'?'del':location.hash==='#mes'?'mes':(sessionStorage.getItem('personal_dashboard_tab')||'mes')}catch(e){}
+  showTab(t==='del'?'del':'mes');
+}
+restoreTab();clearUnsavedInputs();
+window.addEventListener('load',clearUnsavedInputs);
+window.addEventListener('pageshow',e=>{
+  clearUnsavedInputs();restoreTab();
+  if(e.persisted){ // restored from back/forward cache: hide data, re-verify login
+    $('app').classList.add('hidden');$('loginGate').classList.remove('hidden');
+    clearDisplayedData();checkLogin();
+  }
+});
+
 // ---- Login gate (existing dashboard Supabase account) ----
 async function checkLogin(){
+  $('app').classList.add('hidden');$('loginGate').classList.remove('hidden');
   try{
     const {data:{session}}=await supabaseClient.auth.getSession();
     if(!session){$('loginGate').classList.remove('hidden');return}
@@ -381,7 +418,7 @@ async function doForgot(){
   $('loginMsg').style.color=error?'#ff9d8a':'#5eeaa0';
   $('loginMsg').textContent=error?'Could not send reset email':'Reset email sent';
 }
-async function doLogout(){await supabaseClient.auth.signOut();location.reload()}
+async function doLogout(){$('app').classList.add('hidden');$('loginGate').classList.remove('hidden');clearDisplayedData();try{sessionStorage.removeItem('personal_dashboard_tab')}catch(e){}await supabaseClient.auth.signOut();location.replace(location.pathname)}
 $('loginPassword').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});
 checkLogin();
 

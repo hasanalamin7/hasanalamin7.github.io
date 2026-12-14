@@ -218,11 +218,8 @@ function render(){
 async function load(){
   // One-time cleanup: ignore any hotel/person name saved before this fix,
   // so both boxes start empty with only their placeholders showing.
-  if(!localStorage.getItem('mes_names_cleared_v1')){
-    const old=local('settings')||{};delete old.hotel_name;delete old.account_name;local('settings',old);
-    localStorage.setItem('mes_names_cleared_v1','1');
-  }
-  $('hotelName').value='';$('name').value='';
+  const old=local('settings')||{};delete old.hotel_name;delete old.account_name;local('settings',old);
+  $('hotelName').value='';$('name').value='';$('riderName').value='';
   try{
     entries=await sb('mes_entries?select=*&order=date.desc');payments=await sb('mes_payments?select=*&order=date.desc');
     const s=await sb('mes_settings?select=*');online=true;
@@ -236,11 +233,12 @@ async function load(){
       const rows=local('payments').map(p=>({date:p.date,amount:p.amount}));
       payments=await sb('mes_payments',{method:'POST',body:JSON.stringify(rows)});
     }
-    s.forEach(r=>{if(r.key==='hotel_name')$('hotelName').value=r.value;if(r.key==='account_name')$('name').value=r.value;if(r.key==='note')$('note').value=r.value});
-  }catch(e){online=false;entries=local('entries')||[];payments=local('payments')||[];const s=local('settings')||{};$('hotelName').value=s.hotel_name||'';$('name').value=s.account_name||'';$('note').value=s.note||''}
+    s.forEach(r=>{if(r.key==='note')$('note').value=r.value});$('hotelName').value='';$('name').value='';
+  }catch(e){online=false;entries=local('entries')||[];payments=local('payments')||[];const s=local('settings')||{};$('hotelName').value='';$('name').value='';$('note').value=s.note||''}
   render();
 }
 async function saveSetting(k,id){
+  if(k==='hotel_name'||k==='account_name'){msg('সেভ হয়েছে');return}
   const v=$(id).value;
   if(online){try{await sb('mes_settings',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify({key:k,value:v})})}catch(e){msg('সেভ হয়নি');return}}
   else{const s=local('settings')||{};s[k]=v;local('settings',s)}
@@ -287,14 +285,14 @@ function showTab(t){
   document.title=$('mainTitle').textContent;
 }
 async function saveDel(){
-  const v=JSON.stringify(delData);
+  delData.rider='';const v=JSON.stringify(delData);
   try{await sb('mes_settings',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify({key:'delivery_hisab_v1',value:v})});online=true}
   catch(e){localStorage.setItem('delivery_hisab_v1',v)}
 }
 async function loadDel(){
   try{const r=await sb('mes_settings?key=eq.delivery_hisab_v1&select=value');if(r.length&&r[0].value)delData=JSON.parse(r[0].value)}
   catch(e){const v=localStorage.getItem('delivery_hisab_v1');if(v)delData=JSON.parse(v)}
-  $('riderName').value=delData.rider||'';renderDel();loadSheet();
+  delData.rider='';$('riderName').value='';renderDel();loadSheet();
 }
 function dPreview(){
   const inc=num('dOrders')*7.5, tips=num('dTipOnline')+num('dTipDirect');
@@ -318,7 +316,7 @@ function renderDel(){
   $('dSalary').value=sal??'';
   $('dSalaryDiff').textContent=sal==null?'':'নিট হিসাব '+bn(net)+' · প্রাপ্ত বেতন '+bn(sal)+' · পার্থক্য '+bn(sal-net);
 }
-async function saveRider(){delData.rider=$('riderName').value.trim();await saveDel();msg('সেভ হয়েছে')}
+async function saveRider(){delData.rider='';msg('সেভ হয়েছে')}
 async function addDelivery(){
   if(!$('dDate').value){msg('তারিখ বেছে নিন');return}
   const e={id:Date.now(),date:$('dDate').value,hours:num('dHours'),orders:num('dOrders'),
@@ -362,7 +360,7 @@ $('dDate').value=now.toISOString().slice(0,10);
 // ---- Privacy on refresh / back-forward cache / logout ----
 // Saved records stay in Supabase; only on-screen typed/displayed info is cleared.
 function clearUnsavedInputs(){
-  ['item','meals','payAmount','dHours','dOrders','dTipOnline','dTipDirect','dFineFood','dFineTraffic','dPetrol','dMobil','dOilFilter','dSheet','loginPassword'].forEach(id=>{const el=$(id);if(el)el.value=''});
+  ['hotelName','name','riderName','item','meals','payAmount','dHours','dOrders','dTipOnline','dTipDirect','dFineFood','dFineTraffic','dPetrol','dMobil','dOilFilter','dSheet','loginPassword'].forEach(id=>{const el=$(id);if(el)el.value=''});
   $('weekday').value='';setType('');dPreview();
   document.querySelectorAll('details').forEach(d=>d.open=false);
   const n=new Date();$('month').value=n.getMonth();$('day').value=n.getDate();$('year').value=n.getFullYear();

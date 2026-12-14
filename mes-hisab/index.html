@@ -40,20 +40,29 @@ h2{font-size:24px;margin:6px 0 10px}
 details{margin-top:12px;border:1px solid #2a6b50;border-radius:12px;padding:10px 12px}
 summary{cursor:pointer;font-weight:700;color:#e8c766;font-size:17px}
 .hidden{display:none}
-#loginGate{max-width:420px;margin:8vh auto 0}
+#loginGate{position:fixed;inset:0;z-index:50;background:#07120f;display:flex;align-items:center;justify-content:center;padding:20px}
+#loginGate.hidden{display:none}
+.login-card{width:100%;max-width:430px;background:#12231e;border:1px solid #294a40;border-radius:20px;padding:52px 30px 56px;text-align:center}
+.login-card h1{color:#55b58e;font-size:34px;letter-spacing:.5px;white-space:normal;margin:0 0 14px;font-family:system-ui,sans-serif}
+.login-sub{color:#d7e2dd;font-size:19px;margin-bottom:38px;font-family:system-ui,sans-serif}
+.login-card input{background:#0a1713;border:1px solid #31584c;border-radius:12px;padding:18px 20px;font-size:18px;margin-bottom:20px;font-family:system-ui,sans-serif}
+.login-card input::placeholder{color:#8a9791}
+.login-card #loginBtn{background:#55b58e;color:#07120f;border-radius:12px;padding:18px;font-size:21px;font-family:system-ui,sans-serif}
+.forgot{display:inline-block;margin-top:28px;color:#55b58e;font-size:18px;text-decoration:none;font-family:system-ui,sans-serif;cursor:pointer;background:none;width:auto;padding:0;font-weight:400}
 #logoutBtn{background:none;color:#ff9d8a;border:1px solid #2a6b50;margin-bottom:14px;padding:10px}
 </style>
 </head>
 <body>
-<div id="loginGate" class="card hidden">
-  <h1 style="white-space:normal">মাসিক মেসের হিসাব</h1>
-  <p class="muted" style="text-align:center">লগইন করুন — ড্যাশবোর্ডের ইমেইল ও পাসওয়ার্ড দিন</p>
-  <label>ইমেইল</label>
-  <input id="loginEmail" type="email" autocomplete="username" placeholder="ইমেইল লিখুন">
-  <label>পাসওয়ার্ড</label>
-  <input id="loginPassword" type="password" autocomplete="current-password" placeholder="পাসওয়ার্ড লিখুন">
-  <button class="save" id="loginBtn" onclick="doLogin()">লগইন করুন</button>
+<div id="loginGate" class="hidden">
+  <div class="login-card">
+  <h1>HASAN ALAMIN</h1>
+  <p class="login-sub">Personal Dashboard Login</p>
+  <input id="loginEmail" type="email" autocomplete="username" placeholder="Email Address">
+  <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password">
+  <button id="loginBtn" onclick="doLogin()">Login</button>
+  <button class="forgot" onclick="doForgot()">Forgot Password?</button>
   <div id="loginMsg" style="text-align:center;color:#ff9d8a;min-height:22px;margin-top:10px"></div>
+  </div>
 </div>
 <div id="app" class="hidden">
 <button id="logoutBtn" onclick="doLogout()">লগআউট করুন</button>
@@ -349,7 +358,7 @@ async function checkLogin(){
     const {data:roleData,error}=await supabaseClient.from('user_roles').select('role').eq('user_id',session.user.id).single();
     if(error||!roleData||!['admin','observer'].includes(roleData.role)){
       await supabaseClient.auth.signOut();$('loginGate').classList.remove('hidden');
-      $('loginMsg').textContent='এই অ্যাকাউন্টের অনুমতি নেই';return;
+      $('loginMsg').textContent='This account has no access';return;
     }
     accessToken=session.access_token;
     $('loginGate').classList.add('hidden');$('app').classList.remove('hidden');
@@ -358,12 +367,19 @@ async function checkLogin(){
 }
 async function doLogin(){
   const email=$('loginEmail').value.trim(),password=$('loginPassword').value;
-  if(!email||!password){$('loginMsg').textContent='ইমেইল ও পাসওয়ার্ড লিখুন';return}
+  if(!email||!password){$('loginMsg').textContent='Enter email and password';return}
   $('loginBtn').disabled=true;$('loginMsg').textContent='';
   const {error}=await supabaseClient.auth.signInWithPassword({email,password});
   $('loginBtn').disabled=false;
-  if(error){$('loginMsg').textContent='লগইন হয়নি, আবার চেষ্টা করুন';return}
+  if(error){$('loginMsg').textContent='Login failed, try again';return}
   checkLogin();
+}
+async function doForgot(){
+  const email=$('loginEmail').value.trim();
+  if(!email){$('loginMsg').textContent='Enter your email first';return}
+  const {error}=await supabaseClient.auth.resetPasswordForEmail(email);
+  $('loginMsg').style.color=error?'#ff9d8a':'#5eeaa0';
+  $('loginMsg').textContent=error?'Could not send reset email':'Reset email sent';
 }
 async function doLogout(){await supabaseClient.auth.signOut();location.reload()}
 $('loginPassword').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin()});

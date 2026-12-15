@@ -1,0 +1,14 @@
+# Hasan Alamin — Official Website
+
+> Personal website of Hasan Alamin (আল-আমিন): his own Bengali writings and quotations, his 2027 learning plan, and a link to AIVYRA Virtual Office, the AI-powered virtual office he leads as Managing Director.
+
+## Key facts
+- Website: https://hasanalamin7.github.io/
+- Author: Hasan Alamin (আল-আমিন)
+- Content: Bengali writings, quotations and reflections written by Hasan Alamin; visitors can read them.
+- AIVYRA Virtual Office: https://aivyra-office.github.io/ — websites, web applications and personal or official AI assistants.
+- Contact email: hello.hasanalamin@gmail.com
+
+## Pages
+- [Hasan Alamin](https://hasanalamin7.github.io/): writings and quotations
+- [AIVYRA Virtual Office](https://aivyra-office.github.io/): services, team, rates and FAQ

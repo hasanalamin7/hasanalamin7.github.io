@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>মাসিক মেসের হিসাব</title>
 <meta name="description" content="মাসিক মেসের হিসাব — মিল, বিল, পরিশোধ ও বকেয়া হিসাব">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#062e22;color:#f5f1e6;font-family:system-ui,'Noto Sans Bengali',sans-serif;padding:16px;max-width:560px;margin:0 auto}
@@ -56,6 +57,52 @@ summary{cursor:pointer;font-weight:700;color:#e8c766;font-size:17px}
 #authLoading .brand{color:#55b58e;font-size:30px;font-weight:800;letter-spacing:.5px;font-family:system-ui,sans-serif}
 .spinner{width:42px;height:42px;border-radius:50%;border:4px solid #294a40;border-top-color:#55b58e;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
+
+/* ক্যারিয়ার চ্যালেঞ্জ — exact শেখার রেকর্ড demo design */
+#learnSection{background:#eef3f0;color:#0c2422;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif;border-radius:20px;padding:32px 16px 0;margin:0 -4px;overflow:hidden}
+#learnSection h2{font-size:18px;font-weight:700;margin:0}
+.cc-dim{color:#55706a}.cc-label{font-size:14px;font-weight:500;color:#55706a}
+.cc-hero{margin-top:4px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.cc-total{font-size:60px;font-weight:700;line-height:1;color:#b97a10}
+.cc-goal{font-size:20px;color:#55706a}
+.cc-pct{background:#e2ebe6;border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.cc-track{margin-top:16px;height:16px;background:#e2ebe6;border-radius:999px;overflow:hidden}
+.cc-fill{height:100%;background:#f0a832;border-radius:999px;width:0;transition:width .5s}
+.cc-remain{margin-top:12px;color:#55706a}.cc-remain b{color:#0c2422}
+.cc-cta{margin-top:20px;background:#b97a10;color:#fff;border-radius:16px;padding:16px;font-size:18px;font-weight:700;font-family:inherit}
+.cc-stats{margin-top:32px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.cc-stat{background:#fff;border-radius:16px;padding:12px 4px}
+.cc-stat .v{font-size:16px;font-weight:700;line-height:1.25}.cc-stat .l{margin-top:4px;font-size:12px;color:#55706a}
+.cc-sec{margin-top:32px}
+.cc-chart{margin-top:12px;display:flex;align-items:flex-end;gap:8px}
+.cc-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.cc-col .num,.cc-col .day{font-size:12px;color:#55706a}
+.cc-bar{height:96px;width:100%;background:#e2ebe6;border-radius:8px;display:flex;align-items:flex-end;overflow:hidden}
+.cc-bar>div{width:100%;background:#55706a;border-radius:8px}
+.cc-bar>div.today{background:#f0a832}
+.cc-cap{margin-top:4px;font-size:12px;color:#55706a}
+.cc-empty{margin-top:12px;border:1px dashed #cfddd6;border-radius:16px;padding:20px;text-align:center;color:#55706a}
+.cc-row{margin-top:8px;background:#fff;border-radius:16px;padding:16px;text-align:left;width:100%;color:#0c2422;font-family:inherit;font-weight:400}
+.cc-row .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.cc-row .ttl{font-weight:600;line-height:1.35}.cc-row .meta{margin-top:2px;font-size:12px;color:#55706a}
+.cc-dur{flex-shrink:0;background:#e2ebe6;border-radius:999px;padding:4px 10px;font-size:14px;font-weight:700;color:#b97a10}
+#learnSection label{color:#0c2422;font-size:14px;font-weight:600;margin:16px 0 4px}
+#learnSection input,#learnSection textarea{background:#fff;border:1px solid #cfddd6;border-radius:12px;padding:12px;color:#0c2422;font-size:16px;font-family:inherit}
+.cc-save{background:#b97a10;color:#fff;border-radius:12px;padding:12px 20px;font-weight:700;width:auto;font-family:inherit}
+.cc-nav{margin:40px -16px 0;background:#fff;border-top:1px solid #cfddd6;display:grid;grid-template-columns:repeat(5,1fr);position:sticky;bottom:0}
+.cc-nav button{background:none;color:#55706a;font-size:12px;padding:8px 0;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:inherit;font-weight:400;border-radius:0}
+.cc-nav button.on{color:#b97a10;font-weight:700}
+.cc-nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cc-plus{width:36px;height:36px;border-radius:50%;background:#b97a10;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1}
+.cc-sheetwrap{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+.cc-sheet{background:#eef3f0;color:#0c2422;width:100%;max-width:672px;max-height:94dvh;overflow-y:auto;border-radius:24px 24px 0 0;padding:20px;font-family:'Hind Siliguri','Noto Sans Bengali',sans-serif}
+.cc-sheet h3{font-size:20px;font-weight:700}
+.cc-close{width:40px;height:40px;border-radius:50%;background:#e2ebe6;color:#0c2422;padding:0;font-size:18px}
+.cc-sheet label{color:#0c2422;font-size:14px;font-weight:600;margin:16px 0 4px}
+.cc-sheet input{background:#fff;border:1px solid #cfddd6;border-radius:12px;padding:12px;color:#0c2422;font-size:16px;font-family:inherit}
+.cc-submit{margin-top:24px;background:#b97a10;color:#fff;border-radius:16px;padding:16px;font-size:18px;font-weight:700;font-family:inherit}
+.cc-del{margin-top:16px;background:none;color:#b3372e;font-weight:600;padding:8px;font-family:inherit}
+@media(prefers-color-scheme:dark){#learnSection,.cc-sheet{background:#0c2422;color:#e8f0ec}.cc-stat,.cc-row,.cc-nav{background:#122e2b}.cc-pct,.cc-track,.cc-bar,.cc-dur,.cc-close{background:#183a36}.cc-total,.cc-dur,.cc-nav button.on{color:#f0a832}.cc-cta,.cc-save,.cc-submit,.cc-plus{background:#f0a832;color:#231603}#learnSection input,#learnSection textarea,.cc-sheet input{background:#122e2b;border-color:#234540;color:#e8f0ec}#learnSection label,.cc-sheet label,.cc-remain b{color:#e8f0ec}.cc-dim,.cc-label,.cc-goal,.cc-remain,.cc-stat .l,.cc-col .num,.cc-col .day,.cc-cap,.cc-empty,.cc-row .meta,.cc-nav button{color:#8fa8a0}.cc-empty{border-color:#234540}.cc-nav{border-color:#234540}}
 #logoutBtn{background:none;color:#ff9d8a;border:1px solid #2a6b50;margin-bottom:14px;padding:10px}
 </style>
 </head>
@@ -186,19 +233,44 @@ summary{cursor:pointer;font-weight:700;color:#e8c766;font-size:17px}
 </div>
 
 <div id="learnSection" class="hidden">
-<div class="box due"><div class="t">মোট শেখার ঘণ্টা</div><div class="n gold"><span id="learnTotal">০</span> / ৮০০</div>
-<div class="progress"><div id="learnBar"></div></div><div class="muted" id="learnPct" style="margin-top:8px">০%</div></div>
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px"><div class="box"><div class="t">সেশন</div><div class="n" id="learnSessions">০</div></div><div class="box"><div class="t">মডিউল</div><div class="n" id="learnModules">০</div></div><div class="box"><div class="t">প্রজেক্ট</div><div class="n" id="learnProjects">০</div></div></div>
-<div class="card" style="margin-top:14px">
-<h2>আজকের শেখা লিখুন</h2>
-<label>তারিখ</label><input id="learnDate" type="date" autocomplete="off">
+<div id="ccHome">
+<div class="cc-label">মোট শেখার সময়</div>
+<div class="cc-hero"><span class="cc-total" id="learnTotal">০</span><span class="cc-goal">/ ৮০০ ঘণ্টা</span><span class="cc-pct" id="learnPct">০%</span></div>
+<div class="cc-track"><div class="cc-fill" id="learnBar"></div></div>
+<div class="cc-remain" id="learnRemain">বাকি <b>৮০০ ঘণ্টা</b></div>
+<button class="cc-cta" onclick="openLearnForm()">আজকের শেখা লেখো</button>
+<div class="cc-stats">
+<div class="cc-stat"><div class="v" id="ccToday">০ মিনিট</div><div class="l">আজ</div></div>
+<div class="cc-stat"><div class="v" id="ccWeek">০ মিনিট</div><div class="l">৭ দিনে</div></div>
+<div class="cc-stat"><div class="v" id="ccStreak">০ দিন</div><div class="l">ধারাবাহিক</div></div>
+<div class="cc-stat"><div class="v" id="ccDays">০ দিন</div><div class="l">শেখার দিন</div></div>
+</div>
+<div class="cc-sec"><h2>শেষ ৭ দিন</h2><div class="cc-chart" id="ccChart"></div><div class="cc-cap">বারের ওপরের সংখ্যা ঘণ্টায়</div></div>
+<div class="cc-sec"><h2>সাম্প্রতিক চেষ্টা</h2><div id="learnEntries"></div></div>
+<div class="cc-sec" style="margin-top:40px"><h2>নিজের হিসাব</h2>
+<p class="cc-dim" style="margin-top:4px;font-size:14px">৮০০ ঘণ্টা শেষে তুমি নিজেই বলবে কী শিখতে পারলে আর কী পারলে না। মাঝে মাঝে এখানে লিখে রাখো।</p>
+<label>যা শিখতে পেরেছি</label><textarea id="ccCan" rows="3" placeholder="যেমন: HTML দিয়ে নিজে পেজ বানাতে পারি…"></textarea>
+<label>যা এখনো পারি না</label><textarea id="ccCant" rows="3" placeholder="যেমন: JavaScript-এর লুপ এখনো গুলিয়ে যায়…"></textarea>
+<div style="margin-top:16px;display:flex;align-items:flex-end;gap:12px"><div><label style="margin-top:0">মোট লক্ষ্য (ঘণ্টা)</label><input id="ccGoal" type="number" value="800" style="width:112px"></div><button class="cc-save" onclick="saveReflection()">সেভ করো</button></div>
+<div class="cc-dim" id="ccRefMsg" style="margin-top:8px;font-size:14px"></div></div>
+</div>
+<div id="ccList" class="hidden"></div>
+<div class="cc-nav">
+<button id="ccNavHome" class="on" onclick="ccView('home')"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>হোম</button>
+<button id="ccNavRec" onclick="ccView('rec')"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>রেকর্ড</button>
+<button onclick="openLearnForm()" style="color:#b97a10;font-weight:600"><span class="cc-plus">+</span>লেখো</button>
+<button id="ccNavMod" onclick="ccView('mod')"><svg viewBox="0 0 24 24"><path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h14"/></svg>মডিউল</button>
+<button id="ccNavProj" onclick="ccView('proj')"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>প্রজেক্ট</button>
+</div>
+</div>
+<div id="learnSheet" class="cc-sheetwrap hidden"><div class="cc-sheet">
+<div style="display:flex;justify-content:space-between;align-items:center"><h3>আজকের শেখা লেখো</h3><button class="cc-close" onclick="closeLearnForm()">✕</button></div>
 <label>মডিউল / বিষয়</label><input id="learnModule" placeholder="যেমন: HTML — h1, p, button" autocomplete="off">
 <label>প্রজেক্ট</label><input id="learnProject" placeholder="যেমন: Turkey Central" autocomplete="off">
-<label>এফোর্ট (ঘণ্টা)</label><input id="learnHours" type="number" step="0.25" min="0" placeholder="ঘণ্টা লিখুন" autocomplete="off">
-<button class="save" onclick="addLearn()">সেভ করুন</button>
-</div>
-<div class="card"><h2>ক্যারিয়ার চ্যালেঞ্জ — তালিকা</h2><div id="learnEntries"><p class="muted">এখনো কোনো রেকর্ড নেই</p></div></div>
-</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><label>তারিখ</label><input id="learnDate" type="date" autocomplete="off"></div>
+<div><label>কতক্ষণ শিখলে? (ঘণ্টা)</label><input id="learnHours" type="number" step="0.25" min="0" placeholder="ঘণ্টা" autocomplete="off"></div></div>
+<button class="cc-submit" onclick="addLearn()">রেকর্ডে রাখো</button>
+</div></div>
 
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -385,24 +457,57 @@ async function saveLearn(){const v=JSON.stringify(learnData);
 async function loadLearn(){
   try{const r=await sb('mes_settings?key=eq.learning_record_v1&select=value');if(r.length&&r[0].value)learnData=JSON.parse(r[0].value)}
   catch(e){const v=localStorage.getItem('learning_record_v1');if(v)learnData=JSON.parse(v)}
-  if(!Array.isArray(learnData.entries))learnData={entries:[]};
+  if(!learnData||!Array.isArray(learnData.entries))learnData={entries:[]};
   renderLearn();
 }
+function ccFmt(h){h=+h||0;if(h<1)return bn(Math.round(h*60))+' মিনিট';const H=Math.floor(h),M=Math.round((h-H)*60);return bn(H)+' ঘণ্টা'+(M?' '+bn(M)+' মিনিট':'')}
+function ccDateStr(d){return d.toISOString().slice(0,10)}
+function openLearnForm(){$('learnSheet').classList.remove('hidden');if(!$('learnDate').value)$('learnDate').value=ccDateStr(new Date())}
+function closeLearnForm(){$('learnSheet').classList.add('hidden')}
+async function saveReflection(){learnData.can=$('ccCan').value;learnData.cant=$('ccCant').value;learnData.goal=+$('ccGoal').value||800;await saveLearn();$('ccRefMsg').textContent='সেভ হয়েছে।';renderLearn()}
+function ccRow(e){return `<div class="cc-row"><div class="top"><div><div class="ttl">${esc(e.module)}${e.project?' — '+esc(e.project):''}</div><div class="meta">${bn(e.date)}</div></div><span class="cc-dur">${ccFmt(e.hours)}</span></div><button class="cc-del" onclick="delLearn('${e.id}')">মুছে ফেলো</button></div>`}
+function ccView(v){
+  ['Home','Rec','Mod','Proj'].forEach(k=>{const el=$('ccNav'+k);if(el)el.classList.remove('on')});
+  const nav={home:'ccNavHome',rec:'ccNavRec',mod:'ccNavMod',proj:'ccNavProj'}[v];if($(nav))$(nav).classList.add('on');
+  $('ccHome').classList.toggle('hidden',v!=='home');$('ccList').classList.toggle('hidden',v==='home');
+  if(v==='home')return;
+  const es=[...learnData.entries].sort((a,b)=>b.date.localeCompare(a.date));
+  if(v==='rec'){$('ccList').innerHTML='<h2 style="font-size:24px">সব রেকর্ড</h2><p class="cc-dim" style="font-size:14px;margin-top:4px">'+bn(es.length)+'টি সেশন</p>'+(es.length?es.map(ccRow).join(''):'<div class="cc-empty">এখনো কোনো রেকর্ড নেই।</div>');return}
+  const key=v==='mod'?'module':'project',title=v==='mod'?'মডিউল রেকর্ড':'প্রজেক্ট রেকর্ড';
+  const groups={};es.forEach(e=>{const k=(e[key]||'').trim();if(!k)return;(groups[k]=groups[k]||[]).push(e)});
+  const names=Object.keys(groups);
+  $('ccList').innerHTML='<h2 style="font-size:24px">'+title+'</h2><p class="cc-dim" style="font-size:14px;margin-top:4px">'+bn(names.length)+'টি</p>'+(names.length?names.map(n=>{const g=groups[n],t=g.reduce((s,e)=>s+ +e.hours,0);return `<div class="cc-row"><div class="top"><div class="ttl" style="font-size:18px">${esc(n)}</div><span class="cc-dur" style="background:#f0a832;color:#231603">চলছে</span></div><div class="meta" style="font-size:14px;margin-top:4px">${ccFmt(t)} · ${bn(g.length)}টি সেশন</div></div>`}).join(''):'<div class="cc-empty">এখনো কোনো রেকর্ড নেই।</div>');
+}
 function renderLearn(){
+  const goal=+learnData.goal||800;
   const total=learnData.entries.reduce((s,e)=>s+ +e.hours,0);
-  const pct=Math.min(100,total/800*100);
-  $('learnSessions').textContent=bn(learnData.entries.length);$('learnModules').textContent=bn(new Set(learnData.entries.map(e=>e.module)).size);$('learnProjects').textContent=bn(new Set(learnData.entries.map(e=>e.project).filter(Boolean)).size);$('learnTotal').textContent=bn(total);$('learnBar').style.width=pct+'%';
-  $('learnPct').textContent=bn(pct.toFixed(1))+'% সম্পন্ন · বাকি '+bn(Math.max(0,800-total))+' ঘণ্টা';
-  $('learnEntries').innerHTML=learnData.entries.length?[...learnData.entries].sort((a,b)=>b.date.localeCompare(a.date)).map(e=>
-   `<div class="entry"><div><b>${esc(e.module)}</b><div class="muted">${bn(e.date)}${e.project?' · '+esc(e.project):''}</div></div><div><b class="green">${bn(e.hours)} ঘণ্টা</b> <button class="del" onclick="delLearn('${e.id}')">মুছুন</button></div></div>`).join('')
-   :'<p class="muted">এখনো কোনো রেকর্ড নেই</p>';
+  const pct=Math.min(100,total/goal*100);
+  $('learnTotal').textContent=bn(Number.isInteger(total)?total:total.toFixed(1));
+  document.querySelector('.cc-goal').textContent='/ '+bn(goal)+' ঘণ্টা';
+  $('learnPct').textContent=bn(pct>0&&pct<10?pct.toFixed(1):Math.round(pct))+'%';
+  $('learnBar').style.width=(total>0?Math.max(1.5,pct):0)+'%';
+  $('learnRemain').innerHTML=total>=goal?'<b style="color:#1e7d4f">লক্ষ্য পূরণ হয়েছে!</b>':'বাকি <b>'+bn(Math.max(0,goal-total))+' ঘণ্টা</b>';
+  const today=ccDateStr(new Date()),days=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-(6-i));return d});
+  const perDay=days.map(d=>learnData.entries.filter(e=>e.date===ccDateStr(d)).reduce((s,e)=>s+ +e.hours,0));
+  $('ccToday').textContent=ccFmt(perDay[6]);$('ccWeek').textContent=ccFmt(perDay.reduce((a,b)=>a+b,0));
+  const daySet=new Set(learnData.entries.map(e=>e.date));$('ccDays').textContent=bn(daySet.size)+' দিন';
+  let streak=0;const cur=new Date();if(!daySet.has(ccDateStr(cur)))cur.setDate(cur.getDate()-1);
+  while(daySet.has(ccDateStr(cur))){streak++;cur.setDate(cur.getDate()-1)}
+  $('ccStreak').textContent=bn(streak)+' দিন';
+  const max=Math.max(1,...perDay),wd=['রবি','সোম','মঙ্গল','বুধ','বৃহস্পতি','শুক্র','শনি'];
+  $('ccChart').innerHTML=days.map((d,i)=>`<div class="cc-col"><span class="num">${bn(perDay[i])}</span><div class="cc-bar"><div class="${i===6?'today':''}" style="height:${perDay[i]>0?Math.max(6,perDay[i]/max*100):0}%"></div></div><span class="day">${wd[d.getDay()]}</span></div>`).join('');
+  const es=[...learnData.entries].sort((a,b)=>b.date.localeCompare(a.date));
+  $('learnEntries').innerHTML=es.length?es.slice(0,5).map(ccRow).join(''):'<div class="cc-empty">এখনো কোনো রেকর্ড নেই।<div style="margin-top:4px">আজকের প্রথম চেষ্টাটা লিখে রাখো — এক বছর পরে এই খাতাই বলবে তুমি কতটা এগিয়েছো।</div></div>';
+  if(document.activeElement!==$('ccCan'))$('ccCan').value=learnData.can||'';
+  if(document.activeElement!==$('ccCant'))$('ccCant').value=learnData.cant||'';
+  if(document.activeElement!==$('ccGoal'))$('ccGoal').value=goal;
 }
 async function addLearn(){
   if(!$('learnDate').value){msg('তারিখ বেছে নিন');return}
   if(!$('learnModule').value.trim()){msg('মডিউল / বিষয় লিখুন');return}
   if(!(num('learnHours')>0)){msg('এফোর্টের ঘণ্টা লিখুন');return}
   learnData.entries.push({id:Date.now(),date:$('learnDate').value,module:$('learnModule').value.trim(),project:$('learnProject').value.trim(),hours:num('learnHours')});
-  await saveLearn();['learnModule','learnProject','learnHours'].forEach(id=>$(id).value='');renderLearn();msg('সেভ হয়েছে');
+  await saveLearn();['learnModule','learnProject','learnHours'].forEach(id=>$(id).value='');closeLearnForm();renderLearn();msg('সেভ হয়েছে');
 }
 async function delLearn(id){learnData.entries=learnData.entries.filter(e=>String(e.id)!==String(id));await saveLearn();renderLearn()}
 

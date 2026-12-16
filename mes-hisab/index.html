@@ -34,8 +34,10 @@ h2{font-size:24px;margin:6px 0 10px}
 .del{background:none;color:#ff9d8a;width:auto;padding:4px;font-size:15px}
 .muted{color:#9fc6b4;font-size:14px}
 #msg{text-align:center;color:#5eeaa0;min-height:22px;margin:6px 0}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
-.tabs button{background:#073324;color:#9fc6b4;border:2px solid #2a6b50;font-size:16px;padding:12px 6px}
+.tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px}
+.progress{height:18px;background:#073324;border:1px solid #2a6b50;border-radius:999px;overflow:hidden;margin-top:12px}
+.progress>div{height:100%;background:linear-gradient(90deg,#5eeaa0,#e8c766);width:0%;transition:width .5s}
+.tabs button{background:#073324;color:#9fc6b4;border:2px solid #2a6b50;font-size:14px;padding:12px 4px;line-height:1.3}
 .tabs button.active{background:#e8c766;color:#231a00;border-color:#e8c766}
 details{margin-top:12px;border:1px solid #2a6b50;border-radius:12px;padding:10px 12px}
 summary{cursor:pointer;font-weight:700;color:#e8c766;font-size:17px}
@@ -73,7 +75,7 @@ summary{cursor:pointer;font-weight:700;color:#e8c766;font-size:17px}
 <div id="app" class="hidden">
 <button id="logoutBtn" onclick="doLogout()">লগআউট করুন</button>
 <h1 id="mainTitle">মাসিক মেসের হিসাব</h1>
-<div class="tabs"><button id="tabMes" class="active" onclick="showTab('mes')">মাসিক মেসের হিসাব</button><button id="tabDel" onclick="showTab('del')">ফুড ডেলিভারি হিসাব</button></div>
+<div class="tabs"><button id="tabMes" class="active" onclick="showTab('mes')">মাসিক মেসের হিসাব</button><button id="tabDel" onclick="showTab('del')">ফুড ডেলিভারি হিসাব</button><button id="tabLearn" onclick="showTab('learn')">শেখার রেকর্ড</button></div>
 <div id="msg"></div>
 <div id="mesSection">
 
@@ -183,6 +185,20 @@ summary{cursor:pointer;font-weight:700;color:#e8c766;font-size:17px}
 </div>
 </div>
 
+<div id="learnSection" class="hidden">
+<div class="box due"><div class="t">মোট শেখার ঘণ্টা</div><div class="n gold"><span id="learnTotal">০</span> / ৮০০</div>
+<div class="progress"><div id="learnBar"></div></div><div class="muted" id="learnPct" style="margin-top:8px">০%</div></div>
+<div class="card" style="margin-top:14px">
+<h2>আজকের শেখা লিখুন</h2>
+<label>তারিখ</label><input id="learnDate" type="date" autocomplete="off">
+<label>মডিউল / বিষয়</label><input id="learnModule" placeholder="যেমন: HTML — h1, p, button" autocomplete="off">
+<label>প্রজেক্ট</label><input id="learnProject" placeholder="যেমন: Turkey Central" autocomplete="off">
+<label>এফোর্ট (ঘণ্টা)</label><input id="learnHours" type="number" step="0.25" min="0" placeholder="ঘণ্টা লিখুন" autocomplete="off">
+<button class="save" onclick="addLearn()">সেভ করুন</button>
+</div>
+<div class="card"><h2>শেখার তালিকা</h2><div id="learnEntries"><p class="muted">এখনো কোনো রেকর্ড নেই</p></div></div>
+</div>
+
 </div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -276,12 +292,14 @@ const dKey=()=>$('dYear').value+'-'+String(+$('dMonth').value+1).padStart(2,'0')
 const num=id=>+$(id).value||0;
 function showTab(t){
   try{localStorage.setItem('personal_dashboard_tab',t);sessionStorage.setItem('personal_dashboard_tab',t)}catch(e){}
-  try{history.replaceState(null,'',t==='del'?'#delivery':'#mes')}catch(e){}
+  try{history.replaceState(null,'',t==='del'?'#delivery':t==='learn'?'#learn':'#mes')}catch(e){}
   $('mesSection').classList.toggle('hidden',t!=='mes');
   $('delSection').classList.toggle('hidden',t!=='del');
+  $('learnSection').classList.toggle('hidden',t!=='learn');
   $('tabMes').classList.toggle('active',t==='mes');
   $('tabDel').classList.toggle('active',t==='del');
-  $('mainTitle').textContent=t==='mes'?'মাসিক মেসের হিসাব':'ফুড ডেলিভারি হিসাব';
+  $('tabLearn').classList.toggle('active',t==='learn');
+  $('mainTitle').textContent=t==='mes'?'মাসিক মেসের হিসাব':t==='learn'?'শেখার রেকর্ড':'ফুড ডেলিভারি হিসাব';
   document.title=$('mainTitle').textContent;
 }
 async function saveDel(){
@@ -353,14 +371,44 @@ function uploadSheet(inp){
 months.forEach((m,i)=>$('dMonth').innerHTML+=`<option value="${i}">${m}</option>`);
 for(let y=2024;y<=2030;y++)$('dYear').innerHTML+=`<option value="${y}">${bn(y)}</option>`;
 $('dMonth').value=now.getMonth();$('dYear').value=now.getFullYear();
-$('dDate').value=now.toISOString().slice(0,10);
+$('dDate').value=now.toISOString().slice(0,10);$('learnDate').value=now.toISOString().slice(0,10);
 ['dMonth','dYear'].forEach(id=>$(id).onchange=()=>{renderDel();loadSheet()});
 
+
+// ---- Learning record (Supabase mes_settings JSON, localStorage fallback) ----
+let learnData={entries:[]};
+const esc=t=>String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function saveLearn(){const v=JSON.stringify(learnData);
+  try{await sb('mes_settings',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify({key:'learning_record_v1',value:v})})}
+  catch(e){localStorage.setItem('learning_record_v1',v)}}
+async function loadLearn(){
+  try{const r=await sb('mes_settings?key=eq.learning_record_v1&select=value');if(r.length&&r[0].value)learnData=JSON.parse(r[0].value)}
+  catch(e){const v=localStorage.getItem('learning_record_v1');if(v)learnData=JSON.parse(v)}
+  if(!Array.isArray(learnData.entries))learnData={entries:[]};
+  renderLearn();
+}
+function renderLearn(){
+  const total=learnData.entries.reduce((s,e)=>s+ +e.hours,0);
+  const pct=Math.min(100,total/800*100);
+  $('learnTotal').textContent=bn(total);$('learnBar').style.width=pct+'%';
+  $('learnPct').textContent=bn(pct.toFixed(1))+'% সম্পন্ন · বাকি '+bn(Math.max(0,800-total))+' ঘণ্টা';
+  $('learnEntries').innerHTML=learnData.entries.length?[...learnData.entries].sort((a,b)=>b.date.localeCompare(a.date)).map(e=>
+   `<div class="entry"><div><b>${esc(e.module)}</b><div class="muted">${bn(e.date)}${e.project?' · '+esc(e.project):''}</div></div><div><b class="green">${bn(e.hours)} ঘণ্টা</b> <button class="del" onclick="delLearn('${e.id}')">মুছুন</button></div></div>`).join('')
+   :'<p class="muted">এখনো কোনো রেকর্ড নেই</p>';
+}
+async function addLearn(){
+  if(!$('learnDate').value){msg('তারিখ বেছে নিন');return}
+  if(!$('learnModule').value.trim()){msg('মডিউল / বিষয় লিখুন');return}
+  if(!(num('learnHours')>0)){msg('এফোর্টের ঘণ্টা লিখুন');return}
+  learnData.entries.push({id:Date.now(),date:$('learnDate').value,module:$('learnModule').value.trim(),project:$('learnProject').value.trim(),hours:num('learnHours')});
+  await saveLearn();['learnModule','learnProject','learnHours'].forEach(id=>$(id).value='');renderLearn();msg('সেভ হয়েছে');
+}
+async function delLearn(id){learnData.entries=learnData.entries.filter(e=>String(e.id)!==String(id));await saveLearn();renderLearn()}
 
 // ---- Privacy on refresh / back-forward cache / logout ----
 // Saved records stay in Supabase; only on-screen typed/displayed info is cleared.
 function clearUnsavedInputs(){
-  ['hotelName','name','riderName','item','meals','payAmount','dHours','dOrders','dTipOnline','dTipDirect','dFineFood','dFineTraffic','dPetrol','dMobil','dOilFilter','dSheet','loginPassword'].forEach(id=>{const el=$(id);if(el)el.value=''});
+  ['hotelName','name','riderName','item','meals','payAmount','dHours','dOrders','dTipOnline','dTipDirect','dFineFood','dFineTraffic','dPetrol','dMobil','dOilFilter','dSheet','learnModule','learnProject','learnHours','loginPassword'].forEach(id=>{const el=$(id);if(el)el.value=''});
   $('weekday').value='';setType('');dPreview();
   document.querySelectorAll('details').forEach(d=>d.open=false);
   const n=new Date();$('month').value=n.getMonth();$('day').value=n.getDate();$('year').value=n.getFullYear();
@@ -370,7 +418,7 @@ function clearUnsavedInputs(){
 function clearDisplayedData(){
   clearUnsavedInputs();
   ['hotelName','name','note','riderName','dSalary'].forEach(id=>{const el=$(id);if(el)el.value=''});
-  entries=[];payments=[];delData={rider:'',entries:[],salaries:{}};accessToken='';
+  entries=[];payments=[];delData={rider:'',entries:[],salaries:{}};learnData={entries:[]};accessToken='';renderLearn();
   $('entries').innerHTML='<p class="muted">কোনো হিসাব নেই</p>';$('payments').innerHTML='';
   $('dEntries').innerHTML='<p class="muted">কোনো হিসাব নেই</p>';$('dSheetView').innerHTML='';$('dSalaryDiff').textContent='';
   ['totalBill','totalPaid','due','totalMeals','totalDays','dTotalBill','dTotalOrders','dTotalDays','dTotalHours','dTotalIncome','dNet'].forEach(id=>$(id).textContent='০');
@@ -378,8 +426,8 @@ function clearDisplayedData(){
 }
 function restoreTab(){
   let t='mes';
-  try{t=location.hash==='#delivery'?'del':location.hash==='#mes'?'mes':(localStorage.getItem('personal_dashboard_tab')||sessionStorage.getItem('personal_dashboard_tab')||'mes')}catch(e){}
-  showTab(t==='del'?'del':'mes');
+  try{t=location.hash==='#delivery'?'del':location.hash==='#learn'?'learn':location.hash==='#mes'?'mes':(localStorage.getItem('personal_dashboard_tab')||sessionStorage.getItem('personal_dashboard_tab')||'mes')}catch(e){}
+  showTab(['del','learn'].includes(t)?t:'mes');
 }
 restoreTab();clearUnsavedInputs();
 // Browser may restore typed form values AFTER our first clear; clear again
@@ -419,7 +467,7 @@ async function checkLogin(){
     // Load saved data while still behind the loading screen, then wipe
     // any browser-restored typed values, restore the saved tab, and
     // only then reveal the dashboard.
-    await Promise.allSettled([load(),loadDel()]);
+    await Promise.allSettled([load(),loadDel(),loadLearn()]);
     clearUnsavedInputs();restoreTab();
     $('authLoading').classList.add('hidden');$('loginGate').classList.add('hidden');$('app').classList.remove('hidden');
     setTimeout(clearIfNotTyping,50);

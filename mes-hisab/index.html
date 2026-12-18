@@ -29,10 +29,17 @@ button{cursor:pointer;border:0;border-radius:14px;padding:14px;font-size:17px;fo
 .mealbtns button.on-dinner{background:#2563eb;color:#fff;border-color:#2563eb}
 .mealbtns button.on-both{background:#7c3aed;color:#fff;border-color:#7c3aed}
 h2{font-size:24px;margin:6px 0 10px}
-.entry{display:flex;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid #1d5c44}
+.entry{display:flex;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid #1d5c44;flex-wrap:wrap}
 .badge{border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
 .b-lunch{background:#e8c766;color:#231a00}.b-dinner{background:#2563eb;color:#fff}.b-both{background:#7c3aed;color:#fff}
 .del{background:none;color:#ff9d8a;width:auto;padding:4px;font-size:15px}
+.entry-actions{display:flex;gap:2px;align-items:flex-start;flex-shrink:0}
+.edit{background:none;color:#5eeaa0;width:auto;padding:4px;font-size:15px}
+.editform{flex-basis:100%;margin-top:10px;padding:12px;border:1px solid #2a6b50;border-radius:12px;background:#073324}
+.editform label{margin-top:8px}
+.editform .row{margin-top:12px}
+.editform .cancel{background:#073324;color:#9fc6b4;border:2px solid #2a6b50}
+.editform .save{margin-top:0}
 .muted{color:#9fc6b4;font-size:14px}
 #msg{text-align:center;color:#5eeaa0;min-height:22px;margin:6px 0}
 .tabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:14px}
@@ -305,10 +312,11 @@ const SB_KEY='sb_publishable_EuPBlIzVy4ztbWnml3KEag_WinN7S5a';
 const PER_MEAL=6;
 const months=['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
 const weekdays=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
-let mealType='', entries=[], payments=[], online=false, accessToken='';
+let mealType='', entries=[], payments=[], online=false, accessToken='', editingId=null;
 const supabaseClient=(typeof supabase!=='undefined')?supabase.createClient(SB_URL,SB_KEY):null;
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const $=id=>document.getElementById(id);
+const escHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function msg(t){$('msg').textContent=t;setTimeout(()=>$('msg').textContent='',3000)}
 async function sb(path,opt={}){
   const r=await fetch(SB_URL+'/rest/v1/'+path,{...opt,headers:{apikey:SB_KEY,Authorization:'Bearer '+(accessToken||SB_KEY),'Content-Type':'application/json',Prefer:'return=representation',...(opt.headers||{})}});
@@ -326,7 +334,7 @@ function render(){
   const last=[...entries].sort((a,b)=>b.date.localeCompare(a.date))[0];
   if(last){const d=new Date(last.date+'T00:00:00');$('latestDate').textContent=bn(d.getDate())+' '+months[d.getMonth()]+' '+bn(d.getFullYear());$('latestWeekday').textContent=last.weekday}
   const badge=t=>t==='দুপুরের'?'b-lunch':t==='রাতের'?'b-dinner':'b-both';
-  $('entries').innerHTML=entries.length?[...entries].sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`<div class="entry"><div><b>${e.item||''}</b> <span class="badge ${badge(e.meal_type)}">${e.meal_type}</span><div class="muted">${bn(e.date)} · ${e.weekday} · ${bn(e.meals)} মিল</div></div><div><b>${bn(e.meals*PER_MEAL)}</b> <button class="del" onclick="delEntry('${e.id}')">মুছুন</button></div></div>`).join(''):'<p class="muted">কোনো হিসাব নেই</p>';
+  $('entries').innerHTML=entries.length?[...entries].sort((a,b)=>b.date.localeCompare(a.date)).map(e=>`<div class="entry"><div><b>${escHtml(e.item||'')}</b> <span class="badge ${badge(e.meal_type)}">${escHtml(e.meal_type)}</span><div class="muted">${bn(e.date)} · ${escHtml(e.weekday)} · ${bn(e.meals)} মিল</div></div><div class="entry-actions"><button class="edit" onclick="editEntry('${e.id}')">যোগ</button><button class="del" onclick="delEntry('${e.id}')">মুছুন</button></div>${String(editingId)===String(e.id)?editForm(e):''}</div>`).join(''):'<p class="muted">কোনো হিসাব নেই</p>';
   $('payments').innerHTML=payments.map(p=>`<div class="entry"><div>পরিশোধ<div class="muted">${bn(p.date)}</div></div><div><b class="green">${bn(p.amount)}</b> <button class="del" onclick="delPayment('${p.id}')">মুছুন</button></div></div>`).join('');
 }
 async function load(){
@@ -374,7 +382,53 @@ async function addPayment(){
   else{p.id=Date.now();payments.unshift(p);local('payments',payments)}
   $('payAmount').value='';render();msg('সেভ হয়েছে');
 }
-async function delEntry(id){if(online)await sb('mes_entries?id=eq.'+id,{method:'DELETE'});entries=entries.filter(e=>String(e.id)!==String(id));if(!online)local('entries',entries);render()}
+function editForm(e){
+  const opt=(v,cur)=>`<option value="${v}"${v===cur?' selected':''}>${v}</option>`;
+  return `<div class="editform">
+  <label>খাবারের আইটেমের নাম</label>
+  <input id="editItem" value="${escHtml(e.item||'')}" autocomplete="off">
+  <label>তারিখ</label>
+  <input id="editDate" type="date" value="${escHtml(e.date)}" autocomplete="off" onchange="editWeekdaySync()">
+  <label>কত মিল</label>
+  <input id="editMeals" type="number" min="1" value="${escHtml(e.meals)}" autocomplete="off">
+  <label>দুপুরের / রাতের / উভয়</label>
+  <select id="editType" autocomplete="off">${['দুপুরের','রাতের','উভয়'].map(v=>opt(v,e.meal_type)).join('')}</select>
+  <label>বার</label>
+  <select id="editWeekday" autocomplete="off">${weekdays.map(v=>opt(v,e.weekday)).join('')}</select>
+  <div class="row"><button class="save" onclick="saveEdit('${e.id}')">সেভ করুন</button><button class="cancel" onclick="cancelEdit()">বাতিল</button></div>
+  </div>`;
+}
+function editEntry(id){editingId=id;render();const el=$('editItem');if(el){el.focus();el.scrollIntoView({block:'center'})}}
+function cancelEdit(){editingId=null;render()}
+function editWeekdaySync(){const v=$('editDate').value;if(!v)return;const d=new Date(v+'T00:00:00');if(!isNaN(d))$('editWeekday').value=weekdays[d.getDay()]}
+async function saveEdit(id){
+  const item=$('editItem').value.trim(),date=$('editDate').value,meals=+$('editMeals').value,meal_type=$('editType').value,weekday=$('editWeekday').value;
+  if(!item){msg('খাবারের আইটেমের নাম লিখুন');return}
+  if(!date){msg('তারিখ বেছে নিন');return}
+  if(!(meals>=1)){msg('কত মিল লিখুন');return}
+  if(!meal_type){msg('দুপুরের / রাতের / উভয় বেছে নিন');return}
+  const upd={date,item,meals,meal_type,weekday};
+  if(online){
+    try{
+      const r=await sb('mes_entries?id=eq.'+encodeURIComponent(id),{method:'PATCH',body:JSON.stringify(upd)});
+      if(!r||!r.length||String(r[0].id)!==String(id))throw new Error('no row updated');
+      const back=await sb('mes_entries?id=eq.'+encodeURIComponent(id)+'&select=*');
+      if(!back||!back.length||back[0].item!==item||back[0].date!==date||+back[0].meals!==meals||back[0].meal_type!==meal_type)throw new Error('verify mismatch');
+      entries=entries.map(e=>String(e.id)===String(id)?{...e,...back[0]}:e);
+    }catch(err){msg('সেভ হয়নি, আবার চেষ্টা করুন');return}
+  }else{
+    entries=entries.map(e=>String(e.id)===String(id)?{...e,...upd}:e);
+    local('entries',entries);
+  }
+  editingId=null;render();msg('সেভ হয়েছে');
+}
+async function delEntry(id){
+  if(online){try{await sb('mes_entries?id=eq.'+encodeURIComponent(id),{method:'DELETE'})}catch(e){msg('মোছা হয়নি, আবার চেষ্টা করুন');return}}
+  entries=entries.filter(e=>String(e.id)!==String(id));
+  if(String(editingId)===String(id))editingId=null;
+  if(!online)local('entries',entries);
+  render();
+}
 async function delPayment(id){if(online)await sb('mes_payments?id=eq.'+id,{method:'DELETE'});payments=payments.filter(p=>String(p.id)!==String(id));if(!online)local('payments',payments);render()}
 // init dropdowns
 months.forEach((m,i)=>$('month').innerHTML+=`<option value="${i}">${m}</option>`);

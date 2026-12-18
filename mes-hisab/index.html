@@ -480,9 +480,12 @@ let ccCurrentView='home',ccQuery='',ccKindFilter='all',ccEditId=null,ccFormKind=
 const esc=t=>String(t||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const CC_KIND={module:'মডিউল',project:'প্রজেক্ট',practice:'প্র্যাকটিস'};
 const CC_STATUS={not_started:'শুরু হয়নি',in_progress:'চলছে',done:'শেষ'};
-async function saveLearn(){const v=JSON.stringify(learnData);
-  try{await sb('mes_settings',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify({key:'learning_record_v1',value:v})})}
-  catch(e){localStorage.setItem('learning_record_v1',v)}}
+async function saveLearn(){learnData.updatedAt=Date.now();const v=JSON.stringify(learnData);
+  try{localStorage.setItem('learning_record_v1',v)}catch(e){}
+  try{await sb('mes_settings',{method:'POST',headers:{Prefer:'resolution=merge-duplicates'},body:JSON.stringify({key:'learning_record_v1',value:v})});
+    const r=await sb('mes_settings?key=eq.learning_record_v1&select=value');
+    return !!(r.length&&r[0].value===v)}
+  catch(e){return false}}
 function ccNormalize(){
   if(!learnData||typeof learnData!=='object')learnData={entries:[]};
   if(!Array.isArray(learnData.entries))learnData.entries=[];
@@ -497,10 +500,28 @@ function ccNormalize(){
     e.topic=e.topic||'';e.learned=e.learned||'';e.struggle=e.struggle||'';
   });
 }
+function ccMergeLearn(db,loc){
+  if(!db&&!loc)return{entries:[],modules:[],projects:[]};
+  if(!db)return loc;if(!loc)return db;
+  const union=(a,b)=>{const m=new Map();(b||[]).forEach(x=>m.set(String(x.id),x));(a||[]).forEach(x=>m.set(String(x.id),x));return[...m.values()]};
+  const merged={...db,entries:union(db.entries,loc.entries),modules:union(db.modules,loc.modules),projects:union(db.projects,loc.projects)};
+  // Rescue a reflection that only reached this phone (server save failed):
+  // take it when the phone copy is newer, or the server has none yet.
+  if((loc.updatedAt||0)>(db.updatedAt||0)||(!(db.can||db.cant)&&(loc.can||loc.cant))){
+    merged.can=loc.can||'';merged.cant=loc.cant||'';if(loc.goal)merged.goal=loc.goal;
+  }
+  merged.updatedAt=Math.max(db.updatedAt||0,loc.updatedAt||0);
+  return merged;
+}
 async function loadLearn(){
-  try{const r=await sb('mes_settings?key=eq.learning_record_v1&select=value');if(r.length&&r[0].value)learnData=JSON.parse(r[0].value)}
-  catch(e){const v=localStorage.getItem('learning_record_v1');if(v)learnData=JSON.parse(v)}
+  let db=null,loc=null;
+  try{const r=await sb('mes_settings?key=eq.learning_record_v1&select=value');if(r.length&&r[0].value)db=JSON.parse(r[0].value)}catch(e){}
+  try{const v=localStorage.getItem('learning_record_v1');if(v)loc=JSON.parse(v)}catch(e){}
+  learnData=ccMergeLearn(db,loc);
   ccNormalize();renderLearn();
+  if(learnData.can||learnData.cant){const m=$('ccRefMsg');m.style.color='var(--good)';m.textContent='সেভ করা লেখা দেখাচ্ছে ✓'}
+  // Phone copy was ahead of the server: push the merged record back up.
+  if(loc&&(!db||(loc.updatedAt||0)>(db.updatedAt||0)||(!(db.can||db.cant)&&(loc.can||loc.cant))))await saveLearn();
 }
 function ccFmtMin(min){min=Math.round(+min||0);const h=Math.floor(min/60),m=min%60;if(h===0)return bn(m)+' মিনিট';if(m===0)return bn(h)+' ঘণ্টা';return bn(h)+' ঘণ্টা '+bn(m)+' মিনিট'}
 function ccFmtHours(min){const h=(+min||0)/60;return bn(Number.isInteger(h)?h:h.toFixed(1))}
@@ -549,10 +570,18 @@ function renderLearn(){
   if(ccCurrentView!=='home')ccRenderList();
 }
 function ccRefDirty(){const goal=+learnData.goal||800;
-  const dirty=$('ccGoal').value!==String(goal)||$('ccCan').value!==(learnData.can||'')||$('ccCant').value!==(learnData.cant||'');
-  $('ccRefSave').disabled=!dirty||!(Number($('ccGoal').value)>=1)}
-async function saveReflection(){learnData.can=$('ccCan').value;learnData.cant=$('ccCant').value;learnData.goal=Number($('ccGoal').value)||800;
-  await saveLearn();$('ccRefMsg').textContent='সেভ হয়েছে।';renderLearn()}
+  const dirty=String($('ccGoal').value)!==String(goal)||$('ccCan').value!==(learnData.can||'')||$('ccCant').value!==(learnData.cant||'');
+  const btn=$('ccRefSave');
+  btn.disabled=!dirty||!(Number($('ccGoal').value)>=1);
+  btn.textContent=dirty?'সেভ করো':((learnData.can||learnData.cant)?'সেভ হয়েছে ✓':'সেভ করো')}
+async function saveReflection(){const btn=$('ccRefSave');
+  btn.disabled=true;btn.textContent='সেভ হচ্ছে…';$('ccRefMsg').textContent='';
+  learnData.can=$('ccCan').value;learnData.cant=$('ccCant').value;learnData.goal=Number($('ccGoal').value)||800;
+  const ok=await saveLearn();renderLearn();
+  const m=$('ccRefMsg');
+  if(ok){m.style.color='var(--good)';m.textContent='সেভ হয়েছে ✓ রিফ্রেশ করলেও এই লেখা থাকবে।'}
+  else{m.style.color='var(--bad)';m.textContent='সার্ভারে সেভ হয়নি। লেখা এই ফোনে রাখা আছে — আবার সেভ করো।';
+    btn.disabled=false;btn.textContent='আবার সেভ করো'}}
 function ccView(v){ccCurrentView=v;
   ['Home','Rec','Mod','Proj'].forEach(k=>$('ccNav'+k).classList.remove('on'));
   $({home:'ccNavHome',rec:'ccNavRec',mod:'ccNavMod',proj:'ccNavProj'}[v]).classList.add('on');

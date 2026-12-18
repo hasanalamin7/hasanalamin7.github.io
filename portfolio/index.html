@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Hasan Alamin — Portfolio Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Hind+Siliguri:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f6fb; --surface:#ffffff; --surface2:#eef1f8; --ink:#101a33; --muted:#5b6782;
+  --navy:#0b1530; --navy2:#13224d; --gold:#c9971c; --gold2:#e8b93e; --line:#dde3f0;
+  --teal:#0e7c7b; --violet:#6d4fc2; --rose:#c94f6d; --blue:#2563eb; --orange:#d97706;
+  --shadow:0 18px 45px rgba(16,26,51,.12); --radius:20px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#070d1f;--surface:#101a33;--surface2:#16234a;--ink:#eef2ff;--muted:#a7b2cf;--line:#26345e;--shadow:0 18px 45px rgba(0,0,0,.45)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Space Grotesk","Hind Siliguri",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,a{min-height:40px}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* hero */
+.hero{background:radial-gradient(900px 500px at 85% -10%,#2a3f7d 0%,transparent 60%),linear-gradient(145deg,var(--navy),var(--navy2));color:#fff;padding:28px 0 54px;position:relative;overflow:hidden}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-weight:700;letter-spacing:.14em;font-size:13px}
+.brand b{color:var(--gold2)}
+.lang{display:flex;border:1px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden}
+.lang button{background:transparent;color:#dbe4ff;border:0;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+.lang button.on{background:var(--gold2);color:#1a1400}
+.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center;margin-top:44px}
+.eyebrow{color:var(--gold2);font-weight:700;letter-spacing:.18em;font-size:12px;text-transform:uppercase}
+h1{font-family:"Fraunces","Hind Siliguri",serif;font-size:clamp(42px,7vw,76px);line-height:1.02;margin:14px 0 16px}
+h1 .gold{color:var(--gold2)}
+.lead{color:#c9d4f2;font-size:clamp(16px,2.4vw,20px);line-height:1.65;max-width:620px;margin:0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid transparent;cursor:pointer;font:inherit}
+.btn-gold{background:var(--gold2);color:#1a1400}
+.btn-ghost{border-color:rgba(255,255,255,.4);color:#fff;background:transparent}
+.hero-card{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:22px;backdrop-filter:blur(6px)}
+.hero-card h3{margin:0 0 6px;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#dbe4ff}
+.demo-badge{display:inline-block;background:var(--gold2);color:#1a1400;font-weight:800;font-size:11px;letter-spacing:.12em;padding:4px 10px;border-radius:999px}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.hstat{background:rgba(255,255,255,.06);border-radius:16px;padding:16px}
+.hstat strong{display:block;font-size:30px;color:#fff}
+.hstat span{color:#aebadd;font-size:13px;line-height:1.4;display:block;margin-top:2px}
+.hero-note{color:#aebadd;font-size:13.5px;line-height:1.6;margin:16px 0 0}
+/* sections */
+section{padding:52px 0 8px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin-bottom:22px}
+h2{font-family:"Fraunces","Hind Siliguri",serif;font-size:clamp(30px,4.5vw,44px);margin:0;line-height:1.1}
+.sec-head p{color:var(--muted);margin:8px 0 0;max-width:560px;line-height:1.6}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}
+.filters button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media (prefers-color-scheme:dark){.filters button.on{background:var(--gold2);color:#1a1400;border-color:var(--gold2)}}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.thumb{height:150px;padding:18px;color:#fff;position:relative;overflow:hidden}
+.thumb .mock{position:absolute;right:14px;bottom:0;width:46%;background:rgba(255,255,255,.94);border-radius:12px 12px 0 0;padding:10px 12px;color:#101a33;box-shadow:0 -8px 24px rgba(0,0,0,.18)}
+.mock .bar{height:7px;border-radius:99px;background:#dbe3f5;margin:7px 0}
+.mock .bar.fill{background:var(--gold2)}
+.mock small{font-size:10px;font-weight:700;letter-spacing:.08em;color:#5b6782}
+.thumb .icon{font-size:34px;line-height:1}
+.thumb .cat{position:absolute;top:16px;right:16px;background:rgba(0,0,0,.28);padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.08em}
+.card-body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card-body h3{margin:0;font-size:20px;line-height:1.3}
+.card-body p{margin:0;color:var(--muted);line-height:1.6;font-size:14.5px;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tags span{background:var(--surface2);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600;color:var(--muted)}
+.open-btn{margin-top:6px;background:var(--navy);color:#fff;border:0;border-radius:12px;padding:13px 16px;font:inherit;font-weight:700;cursor:pointer;width:100%}
+@media (prefers-color-scheme:dark){.open-btn{background:var(--gold2);color:#1a1400}}
+/* demo viewer */
+.viewer{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);overflow:hidden}
+.viewer-head{padding:22px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;align-items:start;flex-wrap:wrap}
+.viewer-head h3{margin:6px 0 4px;font-size:26px}
+.viewer-head p{margin:0;color:var(--muted);line-height:1.6;max-width:640px}
+.viewer-body{padding:24px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.kpi{background:var(--surface2);border-radius:16px;padding:16px}
+.kpi span{display:block;color:var(--muted);font-size:12.5px;font-weight:600}
+.kpi strong{display:block;font-size:clamp(20px,3vw,28px);margin-top:4px}
+.kpi em{font-style:normal;font-size:12px;color:var(--teal);font-weight:700}
+.split{display:grid;grid-template-columns:1.15fr .85fr;gap:20px}
+.panel{border:1px solid var(--line);border-radius:18px;padding:18px}
+.panel h4{margin:0 0 14px;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:10px 6px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:#e2f2f1;color:#0b5f5e}
+@media (prefers-color-scheme:dark){.pill{background:#123c3b;color:#7fe0dc}}
+.chart{display:flex;align-items:end;gap:10px;height:150px;padding-top:10px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:end}
+.col i{display:block;width:100%;max-width:38px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--gold2),var(--gold));transition:height .7s ease}
+.col span{font-size:11.5px;color:var(--muted);font-weight:600}
+.feats{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.feats li{background:var(--surface2);border-radius:12px;padding:12px 14px;font-size:14px;font-weight:600}
+.feats li::before{content:"✓ ";color:var(--teal);font-weight:800}
+/* skills + links */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.skill{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.skill .icon{font-size:26px}
+.skill h3{margin:10px 0 6px;font-size:17px}
+.skill p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.live{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.live-card{border-radius:22px;padding:26px;color:#fff;text-decoration:none;display:block}
+.live-card h3{margin:8px 0 8px;font-size:24px}
+.live-card p{margin:0;color:#d5ddf5;line-height:1.6}
+.live-card .go{margin-top:18px;display:inline-block;background:#fff;color:#101a33;font-weight:800;padding:11px 18px;border-radius:999px}
+footer{margin-top:56px;background:var(--navy);color:#c9d4f2;padding:34px 0 calc(34px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer strong{color:#fff}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.skills{grid-template-columns:1fr 1fr}.hero-grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}}
+@media(max-width:560px){.grid,.live,.skills{grid-template-columns:1fr}.feats{grid-template-columns:1fr}.thumb .mock{width:52%}.viewer-body{padding:16px}.panel{padding:14px}table{font-size:13px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">HASAN <b>ALAMIN</b> · PORTFOLIO</div>
+      <div class="lang" role="group" aria-label="Language">
+        <button id="langEn" class="on" onclick="setLang('en')">EN</button>
+        <button id="langBn" onclick="setLang('bn')">বাংলা</button>
+      </div>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow" data-t="eyebrow">Websites · Dashboards · AI Assistants</div>
+        <h1><span data-t="h1a">I build tools that</span><br><span class="gold" data-t="h1b">keep life organised.</span></h1>
+        <p class="lead" data-t="lead">From mess accounts and delivery income to a full virtual office with AI team members — every project below is a working system I designed and built. Tap any project to see it in action.</p>
+        <div class="cta">
+          <a class="btn btn-gold" href="#projects" data-t="cta1">▶ View the projects</a>
+          <a class="btn btn-ghost" href="https://aivyra-office.github.io" target="_blank" rel="noopener" data-t="cta2">Visit AIVYRA Office ↗</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <span class="demo-badge" data-t="demoBadge">DEMO DATA ONLY</span>
+        <div class="hero-stats">
+          <div class="hstat"><strong>7</strong><span data-t="s1">projects in this portfolio</span></div>
+          <div class="hstat"><strong>4</strong><span data-t="s2">personal dashboards</span></div>
+          <div class="hstat"><strong>1</strong><span data-t="s3">AI virtual office, live</span></div>
+          <div class="hstat"><strong>0</strong><span data-t="s4">real figures shown here</span></div>
+        </div>
+        <p class="hero-note" data-t="heroNote">The real dashboards stay private behind login. What you see here uses sample numbers, so you can judge the design and features — not anyone's accounts.</p>
+      </aside>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="projects">
+    <div class="sec-head">
+      <div>
+        <h2 data-t="projTitle">Projects</h2>
+        <p data-t="projSub">Six builds, one habit: turn daily confusion into a clear screen. Open a demo to explore each one.</p>
+      </div>
+      <div class="filters" id="filters">
+        <button class="on" data-f="all" data-t="fAll">All</button>
+        <button data-f="dash" data-t="fDash">Dashboards</button>
+        <button data-f="ai" data-t="fAi">AI &amp; Office</button>
+        <button data-f="web" data-t="fWeb">Web Pages</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+
+    <div class="viewer" id="viewer">
+      <div class="viewer-head">
+        <div>
+          <span class="demo-badge" data-t="demoBadge2">DEMO DATA ONLY</span>
+          <h3 id="vTitle"></h3>
+          <p id="vDesc"></p>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span class="pill" id="vCat"></span><a id="vLink" class="btn btn-gold" style="display:none;padding:10px 16px" target="_blank" rel="noopener"></a></div>
+      </div>
+      <div class="viewer-body">
+        <div class="kpis" id="vKpis"></div>
+        <div class="split">
+          <div class="panel"><h4 id="vTableTitle"></h4><div id="vTable"></div></div>
+          <div class="panel"><h4 id="vChartTitle"></h4><div class="chart" id="vChart"></div></div>
+        </div>
+        <ul class="feats" id="vFeats"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div>
+      <h2 data-t="skillTitle">What I build with</h2>
+      <p data-t="skillSub">The same toolkit behind every project above — designed mobile-first, because most people open these on a phone.</p>
+    </div></div>
+    <div class="skills">
+      <div class="skill"><div class="icon">🧩</div><h3>HTML · CSS · JavaScript</h3><p data-t="sk1">Responsive pages and dashboard interfaces that stay clean on any screen size.</p></div>
+      <div class="skill"><div class="icon">🔐</div><h3 data-t="sk2t">Login &amp; Database</h3><p data-t="sk2">Private accounts with Supabase, so each person's data stays behind their own login.</p></div>
+      <div class="skill"><div class="icon">🤖</div><h3 data-t="sk3t">AI Assistants</h3><p data-t="sk3">Chat assistants that answer visitors, explain services and guide people to order.</p></div>
+      <div class="skill"><div class="icon">📊</div><h3 data-t="sk4t">Accounts &amp; Reports</h3><p data-t="sk4">Meal rates, trip income, savings — totals calculated automatically, no manual maths.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><div>
+      <h2 data-t="liveTitle">See it live</h2>
+      <p data-t="liveSub">Two public sites are already online. The dashboards in this demo live privately behind login.</p>
+    </div></div>
+    <div class="live">
+      <a class="live-card" style="background:linear-gradient(145deg,#0e4f4e,#0e7c7b)" href="https://hasanalamin7.github.io" target="_blank" rel="noopener">
+        <span class="demo-badge">HASAN ALAMIN</span>
+        <h3 data-t="live2t">Personal Website</h3>
+        <p data-t="live2">Writings, videos and an AI that talks about the writings — the public home of Hasan Alamin.</p>
+        <span class="go" data-t="visit2">Visit site ↗</span>
+      </a>
+      <a class="live-card" style="background:linear-gradient(145deg,#13224d,#2a3f7d)" href="https://aivyra-office.github.io" target="_blank" rel="noopener">
+        <span class="demo-badge">AIVYRA</span>
+        <h3 data-t="live1t">AIVYRA Virtual Office</h3>
+        <p data-t="live1">Meet the team, chat with the office AI, and ask about websites, apps and personal AI assistants.</p>
+        <span class="go" data-t="visit">Visit site ↗</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>Hasan Alamin</strong> · <span data-t="foot1">Portfolio demo</span></div>
+    <div data-t="foot2">Sample numbers only — real accounts stay private behind login.</div>
+  </div>
+</footer>
+
+<script>
+var T={
+ en:{eyebrow:"Websites · Dashboards · AI Assistants",h1a:"I build tools that",h1b:"keep life organised.",
+ lead:"From mess accounts and delivery income to a full virtual office with AI team members — every project below is a working system I designed and built. Tap any project to see it in action.",
+ cta1:"▶ View the projects",cta2:"Visit AIVYRA Office ↗",demoBadge:"DEMO DATA ONLY",demoBadge2:"DEMO DATA ONLY",
+ s1:"projects in this portfolio",s2:"personal dashboards",s3:"AI virtual office, live",s4:"real figures shown here",
+ heroNote:"The real dashboards stay private behind login. What you see here uses sample numbers, so you can judge the design and features — not anyone's accounts.",
+ projTitle:"Projects",projSub:"Seven builds, one habit: turn daily confusion into a clear screen. Open a demo to explore each one.",
+ fAll:"All",fDash:"Dashboards",fAi:"AI & Office",fWeb:"Web Pages",
+ skillTitle:"What I build with",skillSub:"The same toolkit behind every project above — designed mobile-first, because most people open these on a phone.",
+ sk1:"Responsive pages and dashboard interfaces that stay clean on any screen size.",sk2t:"Login & Database",
+ sk2:"Private accounts with Supabase, so each person's data stays behind their own login.",sk3t:"AI Assistants",
+ sk3:"Chat assistants that answer visitors, explain services and guide people to order.",sk4t:"Accounts & Reports",
+ sk4:"Meal rates, trip income, savings — totals calculated automatically, no manual maths.",
+ liveTitle:"See it live",liveSub:"Two public sites are already online. The dashboards in this demo live privately behind login.",
+ live1t:"AIVYRA Virtual Office",live1:"Meet the team, chat with the office AI, and ask about websites, apps and personal AI assistants.",
+ live2t:"Personal Website",live2:"Writings, videos and an AI that talks about the writings — the public home of Hasan Alamin.",
+ visit:"Visit site ↗",visit2:"Visit site ↗",foot1:"Portfolio demo",foot2:"Sample numbers only — real accounts stay private behind login.",
+ openDemo:"Open demo ↓",visitSite:"Visit live site ↗",catDash:"DASHBOARD",catAi:"AI & OFFICE",catWeb:"WEB PAGE"},
+ bn:{eyebrow:"ওয়েবসাইট · ড্যাশবোর্ড · AI অ্যাসিস্ট্যান্ট",h1a:"আমি এমন টুল বানাই,",h1b:"যা জীবন গুছিয়ে রাখে।",
+ lead:"মেসের হিসাব আর ডেলিভারির আয় থেকে শুরু করে AI টিমসহ পুরো ভার্চুয়াল অফিস — নিচের প্রতিটা প্রজেক্ট আমার নিজের ডিজাইন ও তৈরি করা চলমান সিস্টেম। যেকোনো প্রজেক্টে চাপ দিলেই ডেমো দেখতে পাবেন।",
+ cta1:"▶ প্রজেক্টগুলো দেখুন",cta2:"AIVYRA অফিসে যান ↗",demoBadge:"শুধু ডেমো ডাটা",demoBadge2:"শুধু ডেমো ডাটা",
+ s1:"টি প্রজেক্ট এই পোর্টফলিওতে",s2:"টি পারসোনাল ড্যাশবোর্ড",s3:"টি AI ভার্চুয়াল অফিস, লাইভ",s4:"টি আসল হিসাব এখানে দেখানো হয়েছে",
+ heroNote:"আসল ড্যাশবোর্ডগুলো লগইনের ভিতরে প্রাইভেট থাকে। এখানে যা দেখছেন সব নমুনা সংখ্যা — যাতে ডিজাইন আর ফিচার বিচার করতে পারেন, কারো হিসাব নয়।",
+ projTitle:"প্রজেক্টসমূহ",projSub:"সাতটি বিল্ড, একটাই অভ্যাস: প্রতিদিনের গোলমালকে পরিষ্কার স্ক্রিনে বদলে দেওয়া। ডেমো খুলে প্রতিটা ঘুরে দেখুন।",
+ fAll:"সব",fDash:"ড্যাশবোর্ড",fAi:"AI ও অফিস",fWeb:"ওয়েব পেজ",
+ skillTitle:"যা দিয়ে বানাই",skillSub:"উপরের প্রতিটা প্রজেক্টের পেছনে একই টুলকিট — মোবাইল-ফার্স্ট ডিজাইন, কারণ বেশিরভাগ মানুষ ফোনেই এগুলো খোলে।",
+ sk1:"রেসপন্সিভ পেজ ও ড্যাশবোর্ড ইন্টারফেস, যেকোনো স্ক্রিনে পরিষ্কার থাকে।",sk2t:"লগইন ও ডাটাবেস",
+ sk2:"Supabase দিয়ে প্রাইভেট অ্যাকাউন্ট, যাতে প্রত্যেকের ডাটা নিজের লগইনের ভিতরেই থাকে।",sk3t:"AI অ্যাসিস্ট্যান্ট",
+ sk3:"চ্যাট অ্যাসিস্ট্যান্ট, যারা ভিজিটরের উত্তর দেয়, সার্ভিস বোঝায় আর অর্ডারের পথ দেখায়।",sk4t:"হিসাব ও রিপোর্ট",
+ sk4:"মিল রেট, ট্রিপের আয়, সঞ্চয় — সব মোট অটোমেটিক হিসাব হয়, হাতে গুনতে হয় না।",
+ liveTitle:"লাইভ দেখুন",liveSub:"দুটি পাবলিক সাইট ইতিমধ্যে অনলাইনে আছে। এই ডেমোর ড্যাশবোর্ডগুলো লগইনের ভিতরে প্রাইভেট থাকে।",
+ live1t:"AIVYRA ভার্চুয়াল অফিস",live1:"টিমের সাথে পরিচিত হোন, অফিস AI-এর সাথে চ্যাট করুন, ওয়েবসাইট, অ্যাপ ও পারসোনাল AI অ্যাসিস্ট্যান্ট নিয়ে জিজ্ঞেস করুন।",
+ live2t:"পারসোনাল ওয়েবসাইট",live2:"লিখালিখি, ভিডিও আর লিখালিখি নিয়ে কথা বলা AI — হাসান আল-আমিনের পাবলিক ঠিকানা।",
+ visit:"সাইটে যান ↗",visit2:"সাইটে যান ↗",foot1:"পোর্টফলিও ডেমো",foot2:"শুধু নমুনা সংখ্যা — আসল হিসাব লগইনের ভিতরে প্রাইভেট থাকে।",
+ openDemo:"ডেমো খুলুন ↓",visitSite:"লাইভ সাইটে যান ↗",catDash:"ড্যাশবোর্ড",catAi:"AI ও অফিস",catWeb:"ওয়েব পেজ"}
+};
+
+var PROJECTS=[
+{id:"main",cat:"web",icon:"✍️",color:"linear-gradient(140deg,#13224d,#0e7c7b)",url:"https://hasanalamin7.github.io",
+ en:{t:"Hasan Alamin — Main Website",d:"My main personal website and public home: Bengali writings and quotes, videos, and an AI assistant that talks with visitors about the writings. It also links onward to the AIVYRA virtual office.",
+  tags:["Writings","AI chat","Videos","Live site"],
+  kpis:[["Writings","লিখালিখি","quotes & reflections"],["AI assistant","HASAN ALAMIN AI","answers about the writings"],["Videos","ভিডিও","video section"],["Status","Live","hasanalamin7.github.io"]],
+  tt:"What is on the main page",cols:["Section","What visitors find",""],rows:[["Writings (লিখালিখি)","Bengali quotes and writings on life and society","<span class='pill'>Read</span>"],["AI chat","Ask about the writings — জীবন নিয়ে লেখা, সমাজ নিয়ে লেখা","<span class='pill'>Chat</span>"],["Videos (ভিডিও)","Video content in its own section","<span class='pill'>Watch</span>"],["ক্ষমতার মানচিত্র","Link to the power-map page and its videos","<span class='pill'>Visit</span>"],["AIVYRA card","Homepage card inviting visitors to the virtual office","<span class='pill'>Visit</span>"]],
+  ct:"Main page at a glance",chart:[["Writings",100],["AI chat",85],["Videos",70],["Links",60]],
+  feats:["Bengali writings & quotes","AI that talks about the writings","Video section","Gateway to AIVYRA office"]},
+ bn:{t:"Hasan Alamin — মূল ওয়েবসাইট",d:"আমার মূল পারসোনাল ওয়েবসাইট ও পাবলিক ঠিকানা: বাংলা লিখালিখি ও উক্তি, ভিডিও, আর লিখালিখি নিয়ে ভিজিটরদের সাথে কথা বলা AI অ্যাসিস্ট্যান্ট। এখান থেকে AIVYRA ভার্চুয়াল অফিসেও যাওয়া যায়।",
+  tags:["লিখালিখি","AI চ্যাট","ভিডিও","লাইভ সাইট"],
+  kpis:[["লিখালিখি","উক্তি ও লেখা","জীবন ও সমাজ নিয়ে"],["AI অ্যাসিস্ট্যান্ট","HASAN ALAMIN AI","লিখালিখি নিয়ে উত্তর দেয়"],["ভিডিও","ভিডিও সেকশন","আলাদা বিভাগে"],["অবস্থা","লাইভ","hasanalamin7.github.io"]],
+  tt:"মূল পেজে যা যা আছে",cols:["বিভাগ","ভিজিটর যা পাবেন",""],rows:[["লিখালিখি","জীবন ও সমাজ নিয়ে বাংলা উক্তি ও লেখা","<span class='pill'>পড়ুন</span>"],["AI চ্যাট","লিখালিখি নিয়ে জিজ্ঞেস করুন — জীবন নিয়ে লেখা, সমাজ নিয়ে লেখা","<span class='pill'>চ্যাট</span>"],["ভিডিও","আলাদা বিভাগে ভিডিও কনটেন্ট","<span class='pill'>দেখুন</span>"],["ক্ষমতার মানচিত্র","পাওয়ার-ম্যাপ পেজ ও তার ভিডিওর লিংক","<span class='pill'>যান</span>"],["AIVYRA কার্ড","হোমপেজ থেকে ভার্চুয়াল অফিসে যাওয়ার আমন্ত্রণ কার্ড","<span class='pill'>যান</span>"]],
+  ct:"এক নজরে মূল পেজ",chart:[["লিখালিখি",100],["AI চ্যাট",85],["ভিডিও",70],["লিংক",60]],
+  feats:["বাংলা লিখালিখি ও উক্তি","লিখালিখি নিয়ে কথা বলা AI","ভিডিও সেকশন","AIVYRA অফিসের প্রবেশদ্বার"]}},
+{id:"mes",cat:"dash",icon:"🍲",color:"linear-gradient(140deg,#0e7c7b,#12a3a0)",
+ en:{t:"Monthly Mess Manager",d:"Shared-house accounts without the notebook fights: bazar costs, meal counts and each member's balance, calculated automatically.",
+  tags:["Meal rate","Member balance","Monthly report"],
+  kpis:[["Total bazar","৳ 18,450","demo month"],["Total meals","412","demo"],["Meal rate","৳ 44.8","auto-calculated"],["Members","6","demo"]],
+  tt:"Member balances (demo)",cols:["Member","Meals","Balance"],rows:[["Member A","72","<span class='pill'>+ ৳ 320</span>"],["Member B","68","<span class='pill'>− ৳ 145</span>"],["Member C","75","<span class='pill'>+ ৳ 90</span>"],["Member D","64","<span class='pill'>− ৳ 260</span>"],["Member E","70","<span class='pill'>− ৳ 120</span>"],["Member F","63","<span class='pill'>+ ৳ 115</span>"]],
+  ct:"Bazar cost by week (demo)",chart:[["W1",55],["W2",80],["W3",65],["W4",95]],
+  feats:["Add bazar in seconds","Meal rate updates itself","Who owes whom, clearly","Month-end summary"]},
+ bn:{t:"মাসিক মেসের হিসাব",d:"খাতা নিয়ে ঝগড়া ছাড়াই মেসের হিসাব: বাজারের খরচ, মিলের সংখ্যা আর প্রত্যেক সদস্যের ব্যালান্স — সব অটোমেটিক হিসাব হয়।",
+  tags:["মিল রেট","সদস্য ব্যালান্স","মাসিক রিপোর্ট"],
+  kpis:[["মোট বাজার","৳ ১৮,৪৫০","ডেমো মাস"],["মোট মিল","৪১২","ডেমো"],["মিল রেট","৳ ৪৪.৮","অটো-হিসাব"],["সদস্য","৬","ডেমো"]],
+  tt:"সদস্যদের ব্যালান্স (ডেমো)",cols:["সদস্য","মিল","ব্যালান্স"],rows:[["সদস্য A","৭২","<span class='pill'>+ ৳ ৩২০</span>"],["সদস্য B","৬৮","<span class='pill'>− ৳ ১৪৫</span>"],["সদস্য C","৭৫","<span class='pill'>+ ৳ ৯০</span>"],["সদস্য D","৬৪","<span class='pill'>− ৳ ২৬০</span>"],["সদস্য E","৭০","<span class='pill'>− ৳ ১২০</span>"],["সদস্য F","৬৩","<span class='pill'>+ ৳ ১১৫</span>"]],
+  ct:"সপ্তাহ অনুযায়ী বাজার খরচ (ডেমো)",chart:[["স১",55],["স২",80],["স৩",65],["স৪",95]],
+  feats:["সেকেন্ডে বাজার যোগ করুন","মিল রেট নিজে আপডেট হয়","কে কার কাছে পাবে, পরিষ্কার","মাস শেষের সারাংশ"]}},
+
+{id:"food",cat:"dash",icon:"🛵",color:"linear-gradient(140deg,#d97706,#f59e0b)",
+ en:{t:"Food Delivery Tracker",d:"Every trip, every riyal: daily delivery income, expenses and net earnings for a rider working long hours.",
+  tags:["Daily income","Trip log","Net earnings"],
+  kpis:[["Today (demo)","QAR 185","24 trips"],["This week","QAR 1,240","demo"],["Fuel & costs","QAR 96","demo"],["Net / day","QAR 163","average"]],
+  tt:"Recent days (demo)",cols:["Day","Trips","Net"],rows:[["Saturday","26","QAR 198"],["Sunday","22","QAR 171"],["Monday","25","QAR 190"],["Tuesday","19","QAR 142"]],
+  ct:"Income by day (demo)",chart:[["Sat",90],["Sun",75],["Mon",85],["Tue",60],["Wed",95],["Thu",100],["Fri",70]],
+  feats:["Log a day in one form","Expenses deducted automatically","Weekly & monthly totals","Best-day highlights"]},
+ bn:{t:"ফুড ডেলিভারি হিসাব",d:"প্রতিটা ট্রিপ, প্রতিটা রিয়াল: লম্বা সময় কাজ করা রাইডারের প্রতিদিনের আয়, খরচ আর নেট উপার্জন।",
+  tags:["দৈনিক আয়","ট্রিপ লগ","নেট উপার্জন"],
+  kpis:[["আজ (ডেমো)","QAR ১৮৫","২৪ ট্রিপ"],["এই সপ্তাহ","QAR ১,২৪০","ডেমো"],["তেল ও খরচ","QAR ৯৬","ডেমো"],["নেট / দিন","QAR ১৬৩","গড়"]],
+  tt:"সাম্প্রতিক দিন (ডেমো)",cols:["দিন","ট্রিপ","নেট"],rows:[["শনিবার","২৬","QAR ১৯৮"],["রবিবার","২২","QAR ১৭১"],["সোমবার","২৫","QAR ১৯০"],["মঙ্গলবার","১৯","QAR ১৪২"]],
+  ct:"দিন অনুযায়ী আয় (ডেমো)",chart:[["শনি",90],["রবি",75],["সোম",85],["মঙ্গল",60],["বুধ",95],["বৃহ",100],["শুক্র",70]],
+  feats:["এক ফর্মে পুরো দিনের লগ","খরচ অটোমেটিক বাদ যায়","সাপ্তাহিক ও মাসিক মোট","সেরা দিনের হাইলাইট"]}},
+
+{id:"learn",cat:"dash",icon:"🎯",color:"linear-gradient(140deg,#6d4fc2,#8b6fe0)",
+ en:{t:"Career Challenge — Learning Tracker",d:"A long learning journey broken into daily steps: modules, practice hours and projects, tracked until the goal is reached.",
+  tags:["Daily steps","Hours tracker","Projects"],
+  kpis:[["Goal (demo)","800 hrs","long-term plan"],["Done (demo)","120 hrs","15% of goal"],["This week","12 hrs","6 days"],["Projects","5","demo"]],
+  tt:"Roadmap progress (demo)",cols:["Stage","Status","Hours"],rows:[["HTML & CSS","<span class='pill'>Done</span>","60"],["JavaScript","<span class='pill'>Running</span>","45"],["React","<span class='pill'>Next</span>","—"],["Node & Database","<span class='pill'>Later</span>","—"]],
+  ct:"Practice hours by week (demo)",chart:[["W1",50],["W2",70],["W3",60],["W4",85],["W5",75],["W6",95]],
+  feats:["One clear step per day","Hours counted honestly","Test after every stage","Progress you can see"]},
+ bn:{t:"ক্যারিয়ার চ্যালেঞ্জ — লার্নিং ট্র্যাকার",d:"লম্বা শেখার যাত্রাকে প্রতিদিনের ছোট ধাপে ভাগ করা: মডিউল, প্র্যাকটিসের ঘণ্টা আর প্রজেক্ট — লক্ষ্যে পৌঁছানো পর্যন্ত ট্র্যাক করা।",
+  tags:["দৈনিক ধাপ","ঘণ্টা ট্র্যাকার","প্রজেক্ট"],
+  kpis:[["লক্ষ্য (ডেমো)","৮০০ ঘণ্টা","দীর্ঘমেয়াদি পরিকল্পনা"],["হয়েছে (ডেমো)","১২০ ঘণ্টা","লক্ষ্যের ১৫%"],["এই সপ্তাহ","১২ ঘণ্টা","৬ দিন"],["প্রজেক্ট","৫","ডেমো"]],
+  tt:"রোডম্যাপের অগ্রগতি (ডেমো)",cols:["ধাপ","অবস্থা","ঘণ্টা"],rows:[["HTML ও CSS","<span class='pill'>শেষ</span>","৬০"],["JavaScript","<span class='pill'>চলছে</span>","৪৫"],["React","<span class='pill'>এরপর</span>","—"],["Node ও ডাটাবেস","<span class='pill'>পরে</span>","—"]],
+  ct:"সপ্তাহ অনুযায়ী প্র্যাকটিস (ডেমো)",chart:[["স১",50],["স২",70],["স৩",60],["স৪",85],["স৫",75],["স৬",95]],
+  feats:["প্রতিদিন একটা পরিষ্কার ধাপ","ঘণ্টা সৎভাবে গোনা হয়","প্রতি ধাপের পর টেস্ট","চোখে দেখা অগ্রগতি"]}},
+
+{id:"money",cat:"dash",icon:"💰",color:"linear-gradient(140deg,#2563eb,#4f83f1)",
+ en:{t:"Money Management Dashboard",d:"Income, expenses and savings in one private place — separate secure accounts, clear monthly picture, no spreadsheet chaos.",
+  tags:["Income / expense","Savings","Secure login"],
+  kpis:[["Income (demo)","QAR 4,800","this month"],["Expenses","QAR 3,150","demo"],["Saved","QAR 1,650","34% of income"],["Accounts","2","separate logins"]],
+  tt:"Top expenses (demo)",cols:["Category","Amount","Share"],rows:[["Family support","QAR 1,500","48%"],["Food & mess","QAR 620","20%"],["Transport","QAR 480","15%"],["Phone & bills","QAR 210","7%"]],
+  ct:"Savings by month (demo)",chart:[["Jan",45],["Feb",60],["Mar",55],["Apr",75],["May",85],["Jun",100]],
+  feats:["Two private accounts","Monthly savings view","Category breakdown","Login-protected data"]},
+ bn:{t:"Money Management Dashboard",d:"আয়, খরচ আর সঞ্চয় এক প্রাইভেট জায়গায় — আলাদা সুরক্ষিত অ্যাকাউন্ট, পরিষ্কার মাসিক ছবি, স্প্রেডশিটের গোলমাল নেই।",
+  tags:["আয় / খরচ","সঞ্চয়","সুরক্ষিত লগইন"],
+  kpis:[["আয় (ডেমো)","QAR ৪,৮০০","এই মাস"],["খরচ","QAR ৩,১৫০","ডেমো"],["সঞ্চয়","QAR ১,৬৫০","আয়ের ৩৪%"],["অ্যাকাউন্ট","২","আলাদা লগইন"]],
+  tt:"বড় খরচগুলো (ডেমো)",cols:["খাত","পরিমাণ","অংশ"],rows:[["পরিবারের জন্য","QAR ১,৫০০","৪৮%"],["খাবার ও মেস","QAR ৬২০","২০%"],["যাতায়াত","QAR ৪৮০","১৫%"],["ফোন ও বিল","QAR ২১০","৭%"]],
+  ct:"মাস অনুযায়ী সঞ্চয় (ডেমো)",chart:[["জানু",45],["ফেব্রু",60],["মার্চ",55],["এপ্রি",75],["মে",85],["জুন",100]],
+  feats:["দুটি প্রাইভেট অ্যাকাউন্ট","মাসিক সঞ্চয়ের ছবি","খাত অনুযায়ী ভাগ","লগইন-সুরক্ষিত ডাটা"]}},
+
+{id:"aivyra",cat:"ai",icon:"🏢",color:"linear-gradient(140deg,#0b1530,#2a3f7d)",
+ en:{t:"AIVYRA Virtual Office",d:"A live virtual office: AI team members with roles, a project board, team messenger and a public AI chat that answers visitors.",
+  tags:["AI team","Project board","Visitor chat"],
+  kpis:[["Team members","5","AI roles"],["Office hours","10–8","Qatar time"],["Languages","EN | বাংলা","one-tap switch"],["Status","Live","public site"]],
+  tt:"The team (demo view)",cols:["Name","Role","Status"],rows:[["Ms Nora","CEO","<span class='pill'>Active</span>"],["Ms Nahida","ED","<span class='pill'>Active</span>"],["Mr Araf","Project Manager","<span class='pill'>Active</span>"],["Ms Zara","UI/UX Designer","<span class='pill'>Active</span>"],["Mr Anveer","Full-Stack Developer","<span class='pill'>Active</span>"]],
+  ct:"Visitor chats by week (demo)",chart:[["W1",40],["W2",55],["W3",70],["W4",90]],
+  feats:["AI chat for visitors","Login-only project board","Team messenger","EN / বাংলা switch"]},
+ bn:{t:"AIVYRA ভার্চুয়াল অফিস",d:"একটা লাইভ ভার্চুয়াল অফিস: ভূমিকাসহ AI টিম মেম্বার, প্রজেক্ট বোর্ড, টিম মেসেঞ্জার আর ভিজিটরদের উত্তর দেওয়া পাবলিক AI চ্যাট।",
+  tags:["AI টিম","প্রজেক্ট বোর্ড","ভিজিটর চ্যাট"],
+  kpis:[["টিম মেম্বার","৫","AI ভূমিকা"],["অফিস সময়","১০–৮","কাতার সময়"],["ভাষা","EN | বাংলা","এক চাপে বদল"],["অবস্থা","লাইভ","পাবলিক সাইট"]],
+  tt:"টিম (ডেমো ভিউ)",cols:["নাম","ভূমিকা","অবস্থা"],rows:[["Ms Nora","CEO","<span class='pill'>Active</span>"],["Ms Nahida","ED","<span class='pill'>Active</span>"],["Mr Araf","Project Manager","<span class='pill'>Active</span>"],["Ms Zara","UI/UX Designer","<span class='pill'>Active</span>"],["Mr Anveer","Full-Stack Developer","<span class='pill'>Active</span>"]],
+  ct:"সপ্তাহ অনুযায়ী ভিজিটর চ্যাট (ডেমো)",chart:[["স১",40],["স২",55],["স৩",70],["স৪",90]],
+  feats:["ভিজিটরদের জন্য AI চ্যাট","লগইন-শুধু প্রজেক্ট বোর্ড","টিম মেসেঞ্জার","EN / বাংলা সুইচ"]}},
+
+{id:"turkey",cat:"web",icon:"🌍",color:"linear-gradient(140deg,#c94f6d,#e0708f)",
+ en:{t:"Turkey Central — Practice Page",d:"Where the coding journey started: a clean landing page built by hand with heading, paragraph and button — the first brick of everything above.",
+  tags:["HTML basics","Landing page","Hand-written"],
+  kpis:[["Built with","HTML + CSS","by hand"],["Elements","h1 · p · button","the basics"],["Layout","Responsive","phone-friendly"],["Purpose","Practice","day one"]],
+  tt:"Page structure (demo)",cols:["Element","Job","Example"],rows:[["&lt;h1&gt;","Main heading","Turkey Central"],["&lt;p&gt;","Description","Welcome text"],["&lt;button&gt;","Call to action","Explore"]],
+  ct:"Skills it started (demo)",chart:[["HTML",90],["CSS",70],["JS",45]],
+  feats:["Clean hero section","Clear call-to-action","Mobile-friendly layout","The first step, kept"]},
+ bn:{t:"Turkey Central — প্র্যাকটিস পেজ",d:"কোডিং যাত্রা যেখান থেকে শুরু: হাতে বানানো পরিষ্কার ল্যান্ডিং পেজ — হেডিং, প্যারাগ্রাফ আর বাটন দিয়ে। উপরের সবকিছুর প্রথম ইট।",
+  tags:["HTML বেসিক","ল্যান্ডিং পেজ","হাতে লেখা"],
+  kpis:[["তৈরি","HTML + CSS","হাতে লেখা"],["এলিমেন্ট","h1 · p · button","বেসিক"],["লেআউট","রেসপন্সিভ","ফোন-বান্ধব"],["উদ্দেশ্য","প্র্যাকটিস","প্রথম দিন"]],
+  tt:"পেজের গঠন (ডেমো)",cols:["এলিমেন্ট","কাজ","উদাহরণ"],rows:[["&lt;h1&gt;","মূল হেডিং","Turkey Central"],["&lt;p&gt;","বর্ণনা","স্বাগত টেক্সট"],["&lt;button&gt;","অ্যাকশন বাটন","Explore"]],
+  ct:"যে স্কিলের শুরু (ডেমো)",chart:[["HTML",90],["CSS",70],["JS",45]],
+  feats:["পরিষ্কার হিরো সেকশন","স্পষ্ট অ্যাকশন বাটন","মোবাইল-বান্ধব লেআউট","প্রথম ধাপ, সংরক্ষিত"]}}
+];
+
+var lang="en", filter="all", current="main";
+function catLabel(c){return c==="dash"?T[lang].catDash:c==="ai"?T[lang].catAi:T[lang].catWeb;}
+function renderCards(){
+  var g=document.getElementById("grid"); g.innerHTML="";
+  PROJECTS.filter(function(p){return filter==="all"||p.cat===filter;}).forEach(function(p){
+    var d=p[lang];
+    var card=document.createElement("article"); card.className="card";
+    card.innerHTML='<div class="thumb" style="background:'+p.color+'"><div class="icon">'+p.icon+'</div><span class="cat">'+catLabel(p.cat)+'</span>'+
+      '<div class="mock"><small>DEMO</small><div class="bar fill" style="width:72%"></div><div class="bar" style="width:92%"></div><div class="bar" style="width:58%"></div></div></div>'+
+      '<div class="card-body"><h3>'+d.t+'</h3><p>'+d.d+'</p><div class="tags">'+d.tags.map(function(t){return "<span>"+t+"</span>";}).join("")+'</div>'+
+      '<button class="open-btn" data-id="'+p.id+'">'+T[lang].openDemo+'</button></div>';
+    g.appendChild(card);
+  });
+  g.querySelectorAll(".open-btn").forEach(function(b){
+    b.addEventListener("click",function(){openDemo(b.getAttribute("data-id"),true);});
+  });
+}
+function openDemo(id,scroll){
+  current=id;
+  var p=PROJECTS.find(function(x){return x.id===id;}); var d=p[lang];
+  document.getElementById("vTitle").textContent=p.icon+"  "+d.t;
+  document.getElementById("vDesc").textContent=d.d;
+  document.getElementById("vCat").textContent=catLabel(p.cat);
+  var vl=document.getElementById("vLink");
+  if(p.url){vl.href=p.url;vl.textContent=T[lang].visitSite;vl.style.display="inline-flex";}else{vl.style.display="none";}
+  document.getElementById("vKpis").innerHTML=d.kpis.map(function(k){
+    return '<div class="kpi"><span>'+k[0]+'</span><strong>'+k[1]+'</strong><em>'+k[2]+'</em></div>';}).join("");
+  document.getElementById("vTableTitle").textContent=d.tt;
+  document.getElementById("vTable").innerHTML="<table><thead><tr>"+d.cols.map(function(c){return "<th>"+c+"</th>";}).join("")+
+    "</tr></thead><tbody>"+d.rows.map(function(r){return "<tr>"+r.map(function(c){return "<td>"+c+"</td>";}).join("")+"</tr>";}).join("")+"</tbody></table>";
+  document.getElementById("vChartTitle").textContent=d.ct;
+  document.getElementById("vChart").innerHTML=d.chart.map(function(c){
+    return '<div class="col"><i style="height:0%" data-h="'+c[1]+'"></i><span>'+c[0]+'</span></div>';}).join("");
+  requestAnimationFrame(function(){
+    document.querySelectorAll("#vChart i").forEach(function(el){el.style.height=el.getAttribute("data-h")+"%";});
+  });
+  document.getElementById("vFeats").innerHTML=d.feats.map(function(f){return "<li>"+f+"</li>";}).join("");
+  if(scroll)document.getElementById("viewer").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function setLang(l){
+  lang=l; document.documentElement.lang=l==="bn"?"bn":"en";
+  document.getElementById("langEn").classList.toggle("on",l==="en");
+  document.getElementById("langBn").classList.toggle("on",l==="bn");
+  document.querySelectorAll("[data-t]").forEach(function(el){
+    var k=el.getAttribute("data-t"); if(T[l][k])el.textContent=T[l][k];
+  });
+  renderCards(); openDemo(current,false);
+}
+document.getElementById("filters").addEventListener("click",function(e){
+  if(e.target.tagName!=="BUTTON")return;
+  filter=e.target.getAttribute("data-f");
+  this.querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b===e.target);});
+  renderCards();
+});
+renderCards(); openDemo("main",false);
+</script>
+</body>
+</html>

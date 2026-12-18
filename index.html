@@ -259,7 +259,8 @@ button:hover{background:var(--button-hover)}
 </div><p style="opacity:.65;font-size:13px;margin-top:16px">© 2026 Hasan Alamin · AIVYRA Virtual Office</p></footer>
 <script>
 const sectionIds=["aboutText","writingText","article1","lifeCategory","societyCategory","currentCategory","personalCategory","literatureCategory","thoughtsCategory","videos","aiDemo","goals2027"];
-function hideAllSections(){sectionIds.forEach(id=>{const el=document.getElementById(id);if(el)el.style.display="none"})}
+function pauseAllVideos(){document.querySelectorAll("video").forEach(v=>{if(!v.paused)v.pause()})}
+function hideAllSections(){pauseAllVideos();sectionIds.forEach(id=>{const el=document.getElementById(id);if(el)el.style.display="none"})}
 function showSection(id){hideAllSections();document.getElementById("siteMenu").style.display="none";document.getElementById("welcome").style.display="none";const el=document.getElementById(id);if(el)el.style.display="block"}
 function openHome(){hideAllSections();document.getElementById("siteMenu").style.display="none";document.getElementById("welcome").style.display="block"}
 function returnToMenu(){hideAllSections();document.getElementById("siteMenu").style.display="block";document.getElementById("welcome").style.display="none"}
